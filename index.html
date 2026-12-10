@@ -1,23 +1,32 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Conference Paper Webpage</title>
-    
-    <!-- Viewport settings for responsive design -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <!-- External W3Schools CSS Stylesheet -->
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-    
-    <!-- External Google Charts API Loader -->
-    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 
-    <!-- Table and Paragraph Styling -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sleep Tracking Technology</title>
+
+    <!-- Viewport settings -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- External W3Schools CSS -->
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+
+    <!-- Google Charts API -->
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+
+    <!-- Styling -->
     <style>
+        body {
+            background-color: #FFFFFF;
+            margin: 30px;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
         table {
-            font-family: arial, sans-serif;
+            font-family: Arial, sans-serif;
             border-collapse: collapse;
-            width: 30%;
+            width: 40%;
         }
 
         td, th {
@@ -31,33 +40,74 @@
         }
 
         p.ex1 {
-            margin-left: 250px;
+            margin-left: 50px;
         }
 
         .mySlides {
             display: none;
         }
+
+        video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            font-family: Arial, sans-serif;
+        }
+
+        #chart_div {
+            width: 600px;
+            max-width: 100%;
+            height: 400px;
+        }
+
+        @media screen and (max-width: 600px) {
+            body {
+                margin: 12px;
+            }
+
+            table {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 
-<body style="background-color:#FFFFFF; margin-left:50px;">
+<body>
 
     <!-- University Web Banner -->
-    <img src="WebBanner.png" alt="Banner" width="1200" height="300">
+    <img src="WebBanner.png" alt="Banner"
+         style="width:100%; max-width:1200px; height:auto;">
 
     <!-- Page Headers -->
     <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
     <h2>Student URN: 123456</h2>
 
     <hr>
-    <h2 style="font-family:calibri;"><b>Conference paper: Bridge Deck Repairs</b></h2>
+
+    <h2 style="font-family:calibri;">
+        <b>Conference Paper: Sleep Tracking Technology</b>
+    </h2>
+
+    <p><b>University Conference Project: Biomedical Engineering</b></p>
+
+    <p>
+        <b>Research Question:</b>
+        What technology in the biomedical engineering sector can
+        accurately track and improve our sleep? And how do they work?
+    </p>
+
     <hr>
 
-    <!-- Video Presentation Section -->
+    <!-- Conference Presentation -->
     <h3><b>Conference Presentation</b></h3>
-    <video src="ENG0018 Presentation.mp4" width="800" height="450" controls>
+
+    <video src="ENG0018 Presentation.mp4"
+           width="800" height="450" controls>
     </video>
-    
+
     <br><br>
 
     <!-- Table of Contents -->
@@ -65,15 +115,39 @@
         <tr>
             <th><h3>Table of contents</h3></th>
         </tr>
+
         <tr>
             <td><a href="#Abstract">Abstract</a></td>
         </tr>
+
         <tr>
             <td><a href="#Introduction">Introduction</a></td>
         </tr>
+
         <tr>
-            <td><a href="#Analysis">Analysis and discussion</a></td>
+            <td><a href="#UnderstandingSleep">Understanding sleep</a></td>
         </tr>
+
+        <tr>
+            <td><a href="#Technology">Technology for sleep tracking</a></td>
+        </tr>
+
+        <tr>
+            <td><a href="#Sensors">What sensors are used?</a></td>
+        </tr>
+
+        <tr>
+            <td><a href="#HowTheyWork">How do these work?</a></td>
+        </tr>
+
+        <tr>
+            <td><a href="#FutureDevelopments">Future developments</a></td>
+        </tr>
+
+        <tr>
+            <td><a href="#Conclusion">Conclusion</a></td>
+        </tr>
+
         <tr>
             <td><a href="#References">References</a></td>
         </tr>
@@ -82,206 +156,610 @@
     <br>
     <hr>
 
-    <!-- Section 1: Abstract -->
+    <!-- SECTION 1: ABSTRACT -->
+
     <h3 id="Abstract">Abstract</h3>
-    <p class="ex1">
-<pre>
-This paper presents a novel adaptive active learning strategy. The most accurate classification model from a heterogeneous
-classifier pool is selected at each learning epoch. Our goal is to achieve greater incremental improvement in accuracy, compared
-to using a single type of classification model throughout the process. The strategy is evaluated on benchmark data sets.
-We further consider an application to texture classification problems in sonar mosaic imagery and compare it with non-adaptive
-active learning and traditional machine learning approaches. Our results show that...We conclude that....
-</pre>
-    </p>
 
-    <!-- Section 2: Introduction -->
-    <h3 id="Introduction">Introduction</h3>
-    <pre id="Introduction_InText">
-Active Learning (Angluin, 1988, Cohn et al., 1994) is a paradigm where a concept is learnt by an intelligent machine through the
-interaction of an oracle with the machine system, over a sequence of learning epochs. A distinctive component in an active system
-is the querying strategy, used to sample candidate training instances from a pool and evaluate them for informativeness,
-i.e., their potential to improve the classification model. Various strategies have been proposed including; Query by Committee (Seung et al., 1992),
-Monte Carlo estimation (Roy and McCallum, 2001), uncertainty sampling (Lewis and Gale, 1994) and version space reduction (margin sampling) (Tong and Koller, 2001).
-Irrespective of how the most informative pattern instances are chosen at each epoch they are presented for labeling, to a machine (database) or human oracle that has
-knowledge of the class labels. After adding the newly labeled instances to the current training set, a revised model is subsequently induced.
-A goal of this process is to achieve an efficient, incremental advancement of learning at each epoch. The process is continued until some stopping criterion has been met,
-such as reaching a stage where information from the selected instances is contrary to the model, causing the classifier confidence to drop, as in Vlachos (2008).
-    </pre>
-
-    <!-- Section 3: Analysis and Discussion -->
-    <h3 id="Analysis">Analysis and discussion</h3>
-    <p id="Analysis_InText">
-        Bridge deck repair durability is the subject of much recent research such as in 
-        <a href="https://www.icevirtuallibrary.com/doi/full/10.1680/jbren.21.00034">Toshihiko et al (2023).</a>
-    </p>
-
-    <h4>Table 1: Data on cost and lifespan of bridge repairs</h4>
-    <table>
-        <tr>
-            <th>Cost of repairs</th>
-            <th>Lifespan of repairs (years)</th>
-        </tr>
-        <tr>
-            <td>0.7 m</td>
-            <td>2</td>
-        </tr>
-        <tr>
-            <td>3.3 m</td>
-            <td>4</td>
-        </tr>
-        <tr>
-            <td>2.6 m</td>
-            <td>5</td>
-        </tr>
-        <tr>
-            <td>17.4 m</td>
-            <td>7</td>
-        </tr>
-        <tr>
-            <td>8.8 m</td>
-            <td>9</td>
-        </tr>
-    </table>
-
-    <br>
-    <p>Formatting some equations using MathML:</p>
-    <math xmlns="http://www.w3.org/1998/Math/MathML">
-        <mrow>
-            <msup><mi>x</mi><mn>2</mn></msup>
-            <mo>+</mo><mn>4</mn><mo>&InvisibleTimes;</mo><mi>x</mi>
-            <mo>+</mo><mn>4</mn>
-            <mo>=</mo>
-            <mn>0</mn>
-        </mrow>
-    </math>
-
-    <br><br>
-
-    <!-- Google Chart Container -->
-    <h4>Data Visualization</h4>
-    <div id="chart_div" style="width: 600px; height: 400px;"></div>
-
-    <br>
-
-    <!-- Section 4: References -->
-    <h3 id="References">References</h3>
-    <p>
-<pre>
-Angluin, D (1988), Queries and concept learning. Machine learning 2, (4), 319-342.
-
-Brinker, K (2003), Incorporating Diversity in Active Learning with Support Vector Machines,
-Proceedings of the Twentieth International Conference on Machine Learning (ICML-2003).
-
-Bruzzone, L, Chi, M and Marconcini, M (2006), A novel transductive SVM for semisupervised classification of remote-sensing images,
-IEEE Transactions on Geoscience and Remote Sensing, 44, (11), 3363.
-
-Bruzzone, L and Persello, C (2009), Active learning for classification of remote sensing images.
-In: Geoscience and Remote Sensing Symposium, 2009 IEEE International, IGARSS 2009, 3.
-
-Campbell, C, Cristianini, N and Smola, A (2000), Query learning with large margin classifiers.
-In: Proc. 17th Internat. Conf. on Machine Learning. Morgan Kaufman, Stanford, CA, 111-118.
-</pre>
+    <p class="ex1" id="Abstract_InText">
+        This article investigates the biomedical technologies used
+        to track and monitor sleep. It splits the wide range of
+        technologies into three main categories, wearables,
+        non-wearables, and other types. It explains the basics of
+        sleep and the sensors used to measure sleeping patterns.
+        The article further examines how technologies identify
+        different sleep stages and their accuracy in doing so with
+        different types of technologies. The findings suggest that
+        polysomnography has the highest degree of accuracy whereas
+        wearable devices are a good second alternative.
+        Non-wearables and smartphone applications on the other hand
+        have less accurate results but are still accurate enough
+        to track sleep. Future developments in AI and improved
+        sensors can also further increase the accuracy of tracking
+        sleep in the future and for identifying sleep disorders
+        ahead of time.
     </p>
 
     <hr>
 
-    <!-- Word Count Feature Display -->
+    <!-- SECTION 2: INTRODUCTION -->
+
+    <h3 id="Introduction">Introduction</h3>
+
+    <pre id="Introduction_InText">
+Sleep is an important aspect in our lives. It helps our body to recover from the long day and improves memory and overall health. With sleep being so vital in our lives there are also many different technologies to track sleep.
+
+But what is the most accurate technology to track sleep and how does the technology track it?
+    </pre>
+
+    <hr>
+
+    <!-- SECTION 3: UNDERSTANDING SLEEP -->
+
+    <h3 id="UnderstandingSleep">Understanding sleep</h3>
+
+    <p>
+        There are two main types of sleep that our bodies go
+        through. They are NREM (Non-Rapid Eye Movement) and
+        REM (Rapid Eye Movement).
+    </p>
+
+    <p><b>NREM sleep has three stages:</b></p>
+
+    <ul>
+        <li>N1 – The lightest stage of sleep. Body relaxes.</li>
+
+        <li>
+            N2 – More relaxed in this stage. Your heart rate will
+            slow down, and body temperature will drop.
+        </li>
+
+        <li>N3 – This is deep sleep.</li>
+    </ul>
+
+    <p>
+        REM sleep is when you dream the most.
+    </p>
+
+    <p>
+        Throughout the night the sleep will cycle through these
+        stages. Tracking the sleep cycles will help understand
+        how well someone is sleeping.
+    </p>
+
+    <hr>
+
+    <!-- SECTION 4: TECHNOLOGY FOR SLEEP TRACKING -->
+
+    <h3 id="Technology">Technology for sleep tracking</h3>
+
+    <p>
+        Most technologies for tracking sleep are separated into
+        3 categories, Wearables, Non-Wearables and other types.
+    </p>
+
+    <h4>Wearables (Worn on the body)</h4>
+
+    <ul>
+        <li>Smartwatches and fitness bands</li>
+        <li>Smart rings</li>
+        <li>EEG headbands</li>
+    </ul>
+
+    <h4>Non-Wearables (Contactless and Bedside)</h4>
+
+    <ul>
+        <li>Under-mattress pads</li>
+        <li>Bedside radar devices</li>
+        <li>Smart mattresses and covers</li>
+    </ul>
+
+    <h4>Other types</h4>
+
+    <ul>
+        <li>Polysomnography</li>
+        <li>Smartphone apps</li>
+    </ul>
+
+    <hr>
+
+    <!-- SECTION 5: WHAT SENSORS ARE USED? -->
+
+    <h3 id="Sensors">What sensors are used?</h3>
+
+    <h4>Wearables</h4>
+
+    <p><b>Smartwatches, fitness bands and smart rings</b></p>
+
+    <ul>
+        <li>
+            Accelerometer to detect physical stillness.
+        </li>
+
+        <li>
+            PPG (photoplethysmography) optical sensor shines green
+            or infrared light into skin to measure blood flow,
+            heart rate, and heart rate variability (HRV).
+        </li>
+
+        <li>Skin temperature sensors.</li>
+
+        <li>
+            Pulse oximeters (red/infrared LEDs) monitor blood
+            oxygen fluctuations.
+        </li>
+    </ul>
+
+    <p><b>EEG headbands</b></p>
+
+    <ul>
+        <li>
+            Dry electroencephalography (EEG) electrodes placed
+            across the forehead to measure electrical brainwave
+            activity directly.
+        </li>
+
+        <li>
+            PPG heart rate sensor and an accelerometer for
+            head movement.
+        </li>
+    </ul>
+
+    <h4>Non-Wearables</h4>
+
+    <p><b>Under-mattress pads</b></p>
+
+    <ul>
+        <li>
+            Ballistocardiograph (BCG) uses pneumatic air-filled
+            bladders and pressure sensors or piezoelectric to
+            detect heartbeat, chest rise from breathing and
+            body turns.
+        </li>
+
+        <li>Microphone for snoring.</li>
+    </ul>
+
+    <p><b>Bedside radar devices</b></p>
+
+    <ul>
+        <li>
+            Low-power millimetre-wave (mmWave) radar emitting
+            from nightstand monitors detects micro-movements
+            from chest expansion using breathing and body turns.
+        </li>
+
+        <li>
+            Sensors that track ambient light, temperature and
+            audio to track room conditions.
+        </li>
+    </ul>
+
+    <p><b>Smart mattresses and covers</b></p>
+
+    <ul>
+        <li>
+            Piezoelectric or capacitive force sensors in the
+            mattress measure pressure changes, heart rate
+            and breathing rate.
+        </li>
+
+        <li>Thermal sensors track bed surface temperature.</li>
+    </ul>
+
+    <h4>Other types</h4>
+
+    <p><b>Smartphone apps</b></p>
+
+    <ul>
+        <li>Microphone to listen to breathing rhythms and snoring.</li>
+
+        <li>Sonar technology to measure bed movement.</li>
+
+        <li>Phone accelerometer to sense bed movement.</li>
+    </ul>
+
+    <p><b>Clinical sleep studies (Polysomnography)</b></p>
+
+    <ul>
+        <li>
+            Medical teams use wired surface electrodes on the
+            scalp (EEG) – Brain waves.
+        </li>
+
+        <li>
+            Around the eyes as well (EOG) – Eye movements.
+        </li>
+
+        <li>
+            On the chin/legs (EMG) – Muscle tone.
+        </li>
+
+        <li>
+            ECG chest leads for heart rhythm, nasal airflow
+            cannulas and elastic chest belts for breathing effort.
+        </li>
+
+        <li>
+            Fingertip pulse oximeter for blood oxygen.
+        </li>
+    </ul>
+
+    <hr>
+
+    <!-- SECTION 6: HOW DO THESE WORK? -->
+
+    <h3 id="HowTheyWork">How do these work?</h3>
+
+    <p>
+        <b>Accelerometer:</b>
+        Contains microscopic moving parts with internal structures
+        that shift and change the electrical capacitance when it
+        is moved, telling the device when movement occurs.
+    </p>
+
+    <p>
+        <b>Ballistocardiograph (BCG) - Piezoelectric and Pneumatic
+        sensors:</b>
+        Piezoelectric crystals generate electric charges when
+        squeezed or vibrated and pneumatic sensors measure tiny
+        air pressure shifts inside a sealed bladder. Measures
+        the physical recoil of the mattress every time your heart
+        beats or your chest expands.
+    </p>
+
+    <p>
+        <b>PPG (Photoplethysmography) Optical Sensor:</b>
+        LEDs shine green or infrared light onto skin while
+        photodiode measures how much light reflects back.
+        As blood absorbs light, every heartbeat lowers the amount
+        of reflected light, allowing the sensor to find the
+        heart rate.
+    </p>
+
+    <p>
+        <b>Pulse Oximeter (SpO2):</b>
+        Uses red and infrared LEDs to measure blood oxygen
+        saturation. Oxygen-rich blood absorbs more infrared
+        light and oxygen-poor blood absorbs more red light.
+    </p>
+
+    <p>
+        <b>NTC Thermistor:</b>
+        Temperature-sensitive resistor that changes its
+        electrical resistance as it warms up or cools down.
+    </p>
+
+    <p>
+        <b>Millimetre-Wave (mmWave) radar:</b>
+        Bedside transmitter that sends out low-energy,
+        high-frequency radio waves that pass through blankets
+        and reflect off your body, measuring time and frequency
+        shift of the reflected waves, identifying chest
+        movements from breathing.
+    </p>
+
+    <p>
+        <b>Sonar (Active Acoustic Sensing):</b>
+        Phone emits high-frequency sound waves and phone's
+        microphone listens for echoes bouncing off your body
+        which then uses to track breathing rate and movement.
+    </p>
+
+    <p>
+        <b>Microphones:</b>
+        Acoustic sensors convert air pressure waves from
+        sound into electrical signals.
+    </p>
+
+    <p>
+        <b>EEG (Electroencephalography):</b>
+        Flat metal electrodes placed on the scalp or forehead
+        detect voltage fluctuations in the brain; different
+        sleep stages produce different electrical wave frequencies.
+    </p>
+
+    <p>
+        <b>EOG and EMG (Electrooculography and Electromyography):</b>
+        EOG uses electrodes near the eye to track voltage changes
+        of eye movement associated with REM sleep. EMG uses
+        electrodes on the chin and legs to measure electrical
+        activity in muscles associated with temporary muscle
+        paralysis in typical REM sleep.
+    </p>
+
+    <p>
+        <b>Nasal Cannula and Respiratory Belts:</b>
+        Thin tube under the nostrils connects to a pressure
+        transducer that measures the air pressure as you inhale
+        and exhale. Elastic belts around the chest and abdomen
+        stretch when you breathe.
+    </p>
+
+    <hr>
+
+    <!-- SECTION 7: FUTURE DEVELOPMENTS -->
+
+    <h3 id="FutureDevelopments">Future developments</h3>
+
+    <p>
+        Some improvements in technology that can and will
+        improve sleep tracking are:
+    </p>
+
+    <ul>
+        <li>
+            AI is being used to analyse sleep data, increasing
+            the accuracy of differentiating between sleep stages.
+        </li>
+
+        <li>
+            Improved sensors will be developed increasing
+            accuracy of results.
+        </li>
+
+        <li>
+            Devices in the future will be able to identify
+            abnormal sleep patterns which may link to sleep
+            disorders, allowing early detection.
+        </li>
+    </ul>
+
+    <hr>
+
+    <!-- SECTION 8: CONCLUSION -->
+
+    <h3 id="Conclusion">Conclusion</h3>
+
+    <p>
+        In conclusion, Clinical studies (PSG) have the highest
+        accuracy in measuring sleeping and waking time and
+        differentiating between sleep stages. This is the more
+        obvious result as PSG has more sensors than any other
+        device and is specifically used to identify sleeping
+        medical conditions.
+    </p>
+
+    <p>
+        As most people do not have access to this gold standard,
+        the second best are Wearables with a general accuracy
+        of 90% in measuring sleeping and waking time, with
+        moderate levels of accuracy in differentiating between
+        sleep stages. EEG headbands have higher accuracy than
+        most Wearables for differentiating sleep stages.
+    </p>
+
+    <p>
+        This then leaves Non-Wearables and Smartphone apps as
+        the lowest level of accuracy with non-wearables being
+        slightly better in identifying sleeping and waking time
+        and sleep stages.
+    </p>
+
+    <hr>
+
+    <!-- GOOGLE CHART -->
+
+    <h3>Sleep Tracking Technology Comparison</h3>
+
+    <p>
+        The chart shows the general order of sleep-tracking
+        accuracy discussed in this article. It is an illustrative
+        ranking, not measured accuracy percentages.
+    </p>
+
+    <div id="chart_div"></div>
+
+    <br>
+    <hr>
+
+    <!-- SECTION 9: REFERENCES -->
+
+    <h3 id="References">References</h3>
+
+    <pre>
+1. American Academy of Sleep Medicine (2014). Consumer Sleep Technology: An American Academy of Sleep Medicine Position Statement. Journal of Clinical Sleep Medicine, 10(7), 759–760.
+
+2. de Zambotti, M., et al. (2019). Wearable sleep technology in clinical and research settings. Medicine & Science in Sports & Exercise.
+
+3. Depner, C. M., et al. (2020). Wearable technologies for developing sleep and circadian biomarkers. Journal of Clinical Sleep Medicine.
+
+4. Berry, R. B., et al. (2023). The AASM Manual for the Scoring of Sleep and Associated Events. American Academy of Sleep Medicine.
+
+5. Schyvens, A.-M., et al. (2024). Research on consumer wearable sleep trackers compared with polysomnography. JMIR mHealth and uHealth.
+
+6. Arnal, P.J. et al. (2020) 'The Dreem Headband compared to polysomnography for electroencephalographic signal acquisition and sleep staging', Sleep, 43(11), article zsaa097.
+
+7. Birrer, V., Elgendi, M., Lambercy, O. and Menon, C. (2024) 'Evaluating reliability in wearable devices for sleep staging', npj Digital Medicine, 7, article 74.
+
+8. Kholghi, M. et al. (2022) 'A validation study of a ballistocardiograph sleep tracker against polysomnography', Journal of Clinical Sleep Medicine, 18(4), pp. 1203–1210.
+
+9. Robbins, R. et al. (2024) 'Accuracy of three commercial wearable devices for sleep tracking in healthy adults', Sensors, 24(20), article 6532.
+
+10. Svensson, T. et al. (2024) 'Validity and reliability of the Oura Ring Generation 3 (Gen3) with Oura sleep staging algorithm 2.0 (OSSA 2.0) when compared to multi-night ambulatory polysomnography: A validation study of 96 participants and 421,045 epochs', Sleep Medicine, 115, pp. 251–263.
+    </pre>
+
+    <hr>
+
+    <!-- WORD COUNT FEATURE -->
+
     <p id="totalWordCount"></p>
 
     <hr>
 
-    <!-- Last Modified Time Display & Verification Button -->
-    <div id="last-updated">Loading last update time...</div>
-    <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+    <!-- LAST MODIFIED TIME DISPLAY -->
+
+    <div id="last-updated">
+        Loading last update time...
+    </div>
+
+    <button onclick="verifyLastUpdatedTime()">
         Verify Last Modified Time
     </button>
 
-    <!-- JavaScript Implementation Section -->
+    <!-- JAVASCRIPT IMPLEMENTATION -->
+
     <script>
+
         // --- 1. GOOGLE CHARTS SCRIPT ---
-        google.charts.load('current', { 'packages': ['corechart'] });
+
+        google.charts.load('current', {
+            'packages': ['corechart']
+        });
+
         google.charts.setOnLoadCallback(drawChart);
 
         function drawChart() {
-            var data = new google.visualization.DataTable();
-            data.addColumn('string', 'City');
-            data.addColumn('number', 'Population');
 
-            data.addRows([
-                ['London', 8673713],
-                ['Birmingham', 1111307],
-                ['Edinburgh', 464990]
+            var data = google.visualization.arrayToDataTable([
+                ['Technology', 'Illustrative ranking'],
+                ['Polysomnography (PSG)', 4],
+                ['Wearables', 3],
+                ['Non-Wearables', 2],
+                ['Smartphone Apps', 1]
             ]);
 
             var options = {
-                title: 'City Populations (Bar Chart)',
-                hAxis: { title: 'Population' },
-                vAxis: { title: 'City' },
-                bars: 'vertical',
+                title: 'Relative Sleep Tracking Accuracy',
+                hAxis: {
+                    title: 'Illustrative ranking (not percentages)',
+                    minValue: 0,
+                    maxValue: 4
+                },
+                vAxis: {
+                    title: 'Technology'
+                },
                 legend: 'none'
             };
 
-            var chart = new google.visualization.BarChart(document.getElementById('chart_div'));
+            var chart = new google.visualization.BarChart(
+                document.getElementById('chart_div')
+            );
+
             chart.draw(data, options);
         }
 
+
         // --- 2. GITHUB LAST MODIFIED TIME STAMP SCRIPT ---
+
         async function getLastUpdatedTime() {
-            // IMPORTANT: Replace 'nr0025' and 'FY0025' with your real GitHub username and repository name
+
             const username = 'nr0025';
             const repo = 'FY0025';
-           
-            const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+
+            const url =
+                `https://api.github.com/repos/${username}/${repo}/commits`;
+
             try {
+
                 const response = await fetch(url, {
                     method: 'GET',
                     headers: {
-                        'Accept': 'application/vnd.github.v3+json',
+                        'Accept': 'application/vnd.github.v3+json'
                     }
                 });
+
                 if (!response.ok) {
-                    throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+                    throw new Error(
+                        `Error fetching data: ${response.status}`
+                    );
                 }
+
                 const commits = await response.json();
+
                 if (commits && commits.length > 0) {
-                    const lastCommitDate = new Date(commits[0].commit.committer.date);
-                    document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+
+                    const lastCommitDate = new Date(
+                        commits[0].commit.committer.date
+                    );
+
+                    document.getElementById('last-updated').innerText =
+                        `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+
                 } else {
-                    document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+
+                    document.getElementById('last-updated').innerText =
+                        'No commits found in the repository.';
                 }
+
             } catch (error) {
-                console.error('Error fetching the last updated time:', error);
-                document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+
+                console.error(
+                    'Error fetching the last updated time:', error
+                );
+
+                document.getElementById('last-updated').innerText =
+                    'Error fetching update time. Please check the repository details.';
             }
         }
 
+
         async function verifyLastUpdatedTime() {
-            document.getElementById('last-updated').innerText = 'Verifying...';
+
+            document.getElementById('last-updated').innerText =
+                'Verifying...';
+
             await getLastUpdatedTime();
-            alert("Last modified time has been successfully verified from GitHub API.");
+
+            alert(
+                'Last modified time has been checked against GitHub API.'
+            );
         }
 
+
         // --- 3. WORD COUNT CALCULATOR SCRIPT ---
+
         function displayWordCount(sectionId) {
+
             const section = document.getElementById(sectionId);
+
             if (!section) return 0;
-            const text = section.textContent;
-            const wordArray = text.trim().split(/\s+/);
+
+            const text = section.textContent.trim();
+
+            if (!text) return 0;
+
+            const wordArray = text.split(/\s+/);
+
             return wordArray.length;
         }
 
+
         function displayTotalWordCount() {
-            const IntroductionCount = displayWordCount("Introduction_InText");
-            const AnalysisCount = displayWordCount("Analysis_InText");
-            const totalWordCount = IntroductionCount + AnalysisCount;
-            document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+
+            const sectionIds = [
+                'Abstract_InText',
+                'Introduction_InText',
+                'UnderstandingSleep',
+                'Technology',
+                'Sensors',
+                'HowTheyWork',
+                'FutureDevelopments',
+                'Conclusion',
+                'References'
+            ];
+
+            let totalWordCount = 0;
+
+            sectionIds.forEach(function(sectionId) {
+                totalWordCount += displayWordCount(sectionId);
+            });
+
+            document.getElementById('totalWordCount').innerText =
+                `Total word count: ${totalWordCount}`;
         }
 
-        // Execute initializations on page load
+
+        // --- INITIALISE FUNCTIONS WHEN PAGE LOADS ---
+
         window.onload = function() {
+
             getLastUpdatedTime();
+
             displayTotalWordCount();
+
         };
+
     </script>
+
 </body>
 </html>
