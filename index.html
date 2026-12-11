@@ -119,10 +119,8 @@ h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 /* sections */
 .section{margin:clamp(40px,7vw,74px) 0;padding:clamp(22px,3.4vw,38px);border:1px solid var(--line);border-radius:22px;
   background:linear-gradient(170deg,rgba(13,21,38,.86),rgba(8,12,24,.86));box-shadow:0 20px 60px rgba(0,0,0,.4);
-  transition:opacity .7s ease,transform .7s ease}
-body.io .section{opacity:0;transform:translateY(26px)}
-body.io .section.revealed{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){body.io .section{opacity:1;transform:none}}
+  opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.section.revealed{opacity:1;transform:none}
 .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
 .sec-num{font-family:var(--font-m);font-size:.8rem;color:var(--magenta);letter-spacing:.18em}
 h2.sec-title{font-family:var(--font-d);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:600;margin:0;color:var(--warm)}
@@ -200,45 +198,14 @@ body.js .js-only{display:inline-flex}
 .ref-empty{display:none;border:1px dashed var(--line2);border-radius:14px;padding:22px;text-align:center;color:var(--ink3);font-family:var(--font-m);font-size:.8rem}
 .ref-empty.show{display:block}
 
-/* ---------- footer: metrics + last modified ---------- */
-footer{margin-top:50px;border:1px solid var(--line);border-radius:22px;background:rgba(10,16,32,.8);padding:26px;
-  display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
-@media(max-width:860px){footer{grid-template-columns:1fr}}
-.foot-title{font-family:var(--font-m);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink3);margin:0 0 14px}
-.stat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-@media(max-width:560px){.stat-grid{grid-template-columns:repeat(3,1fr)}}
-.stat{border:1px solid var(--line);border-radius:14px;background:rgba(13,21,38,.65);padding:12px 10px;text-align:center;transition:.2s}
-.stat:hover{border-color:var(--line2);transform:translateY(-2px)}
-.stat-num{display:block;font-family:var(--font-m);font-size:1.22rem;font-weight:600;line-height:1.2}
-.stat-label{display:block;font-family:var(--font-m);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-top:4px}
-.c-cyan{color:var(--cyan)}.c-violet{color:var(--violet)}.c-magenta{color:var(--magenta)}.c-green{color:var(--green)}.c-amber{color:var(--amber)}
-.wc-toggles{display:flex;flex-wrap:wrap;gap:16px;margin:14px 2px 10px}
-.wc-toggles label{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:var(--ink2);cursor:pointer;user-select:none}
-.wc-toggles input{accent-color:var(--violet);width:15px;height:15px;cursor:pointer}
-#totalWordCount{font-family:var(--font-m);font-size:.78rem;color:var(--amber);letter-spacing:.05em;margin:0;line-height:1.7}
-.lm-card{border:1px solid var(--line2);border-radius:16px;background:linear-gradient(160deg,rgba(18,28,51,.85),rgba(10,16,32,.85));padding:18px}
-.lm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.badge{font-family:var(--font-m);font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:5px 12px;border:1px solid var(--line2);color:var(--ink3)}
-.badge.github{color:var(--green);border-color:rgba(69,240,166,.5);background:rgba(69,240,166,.1)}
-.badge.server{color:var(--cyan);border-color:rgba(56,225,255,.5);background:rgba(56,225,255,.1)}
-.badge.doc{color:var(--violet);border-color:rgba(143,123,255,.5);background:rgba(143,123,255,.1)}
-.badge.manual{color:var(--amber);border-color:rgba(255,180,84,.5);background:rgba(255,180,84,.1)}
-.badge.none{color:var(--red);border-color:rgba(255,107,107,.5);background:rgba(255,107,107,.1)}
-button.verify{font-family:var(--font-m);font-size:.72rem;font-weight:600;letter-spacing:.08em;color:#041018;background:var(--grad);border:none;border-radius:12px;padding:10px 16px;cursor:pointer;transition:.2s;box-shadow:0 8px 24px rgba(143,123,255,.3)}
-button.verify:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 34px rgba(56,225,255,.4)}
-button.verify:disabled{opacity:.6;cursor:wait;transform:none}
-.lm-date{font-family:var(--font-m);font-size:1rem;color:var(--warm);margin:0 0 4px;line-height:1.5}
-.lm-rel{font-family:var(--font-m);font-size:.74rem;color:var(--green);margin:0 0 4px;letter-spacing:.05em}
-.lm-meta{font-family:var(--font-m);font-size:.68rem;color:var(--ink3);margin:0 0 14px;letter-spacing:.03em;word-break:break-word}
-.lm-manual{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.lm-manual input[type="datetime-local"]{background:var(--surface2);border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:8px 10px;font-family:var(--font-m);font-size:.74rem;color-scheme:dark;outline:none}
-.lm-manual input[type="datetime-local"]:focus{border-color:var(--violet);box-shadow:0 0 12px rgba(143,123,255,.3)}
-button.small{font-family:var(--font-m);font-size:.7rem;font-weight:600;letter-spacing:.06em;color:#041018;background:var(--amber);border:none;border-radius:10px;padding:9px 14px;cursor:pointer;transition:.2s}
-button.small:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(255,180,84,.35)}
-button.small.ghost{background:transparent;color:var(--ink2);border:1px solid var(--line2)}
-button.small.ghost:hover{color:var(--ink);border-color:var(--red);box-shadow:none}
-.lm-note{font-size:.7rem;color:var(--ink3);margin:12px 0 0;line-height:1.6}
-.foot-note{grid-column:1/-1;font-size:.78rem;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin:0}
+/* footer */
+footer{margin-top:50px;border:1px solid var(--line);border-radius:22px;background:rgba(10,16,32,.8);padding:26px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+@media(max-width:760px){footer{grid-template-columns:1fr}}
+#totalWordCount{font-family:var(--font-m);font-size:.8rem;color:var(--amber);letter-spacing:.1em;margin:0}
+#last-updated{font-family:var(--font-m);font-size:.76rem;color:var(--ink2);letter-spacing:.05em;margin-top:8px}
+button.verify{font-family:var(--font-m);font-size:.76rem;font-weight:600;letter-spacing:.08em;color:#041018;background:var(--grad);border:none;border-radius:12px;padding:12px 18px;cursor:pointer;transition:.2s;box-shadow:0 8px 24px rgba(143,123,255,.3)}
+button.verify:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(56,225,255,.4)}
+.foot-note{grid-column:1/-1;font-size:.78rem;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px}
 
 /* floating helpers */
 #returnPill{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);z-index:70;display:flex;align-items:center;gap:9px;
@@ -247,7 +214,7 @@ button.small.ghost:hover{color:var(--ink);border-color:var(--red);box-shadow:non
 #returnPill.show{transform:translateX(-50%) translateY(0);pointer-events:auto}
 #toasts{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
 .toast{font-family:var(--font-m);font-size:.76rem;color:var(--ink);background:rgba(18,28,51,.95);border:1px solid var(--line2);border-left:3px solid var(--green);
-  border-radius:12px;padding:11px 16px;box-shadow:0 14px 40px rgba(0,0,0,.5);animation:toastin .3s ease;max-width:340px}
+  border-radius:12px;padding:11px 16px;box-shadow:0 14px 40px rgba(0,0,0,.5);animation:toastin .3s ease;max-width:320px}
 .toast.warn{border-left-color:var(--amber)}
 .toast.err{border-left-color:var(--red)}
 @keyframes toastin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -585,38 +552,11 @@ But what is the most accurate technology to track sleep and how does the technol
   </section>
 
   <footer>
-    <div class="foot-col">
-      <h2 class="foot-title">Document metrics</h2>
-      <div class="stat-grid">
-        <div class="stat"><span class="stat-num c-cyan" id="wcBody">–</span><span class="stat-label">body words</span></div>
-        <div class="stat"><span class="stat-num c-violet" id="wcTables">–</span><span class="stat-label">table words</span></div>
-        <div class="stat"><span class="stat-num c-magenta" id="wcRefs">–</span><span class="stat-label">ref words</span></div>
-        <div class="stat"><span class="stat-num c-green" id="wcTotal">–</span><span class="stat-label">total</span></div>
-        <div class="stat"><span class="stat-num c-amber" id="wcRead">–</span><span class="stat-label">min read</span></div>
-      </div>
-      <div class="wc-toggles">
-        <label><input type="checkbox" id="incTables" checked> include tables in total</label>
-        <label><input type="checkbox" id="incRefs" checked> include references in total</label>
-      </div>
+    <div>
       <p id="totalWordCount">Total word count: …</p>
+      <div id="last-updated">Loading last update time…</div>
     </div>
-
-    <div class="lm-card">
-      <div class="lm-head">
-        <span class="badge" id="lmSource">checking…</span>
-        <button class="verify" id="lmVerify" onclick="verifyLastUpdatedTime()">Verify last modified</button>
-      </div>
-      <p class="lm-date" id="last-updated">Loading last update time…</p>
-      <p class="lm-rel" id="lmRel"></p>
-      <p class="lm-meta" id="lmMeta"></p>
-      <div class="lm-manual">
-        <input type="datetime-local" id="lmInput" aria-label="Manual last modified date and time">
-        <button class="small" id="lmSave">Set manually</button>
-        <button class="small ghost" id="lmClear">Clear</button>
-      </div>
-      <p class="lm-note">Source priority: manual override → GitHub commit → server Last-Modified header → local file mtime. A manual date is stored in this browser only and survives reloads.</p>
-    </div>
-
+    <button class="verify" onclick="verifyLastUpdatedTime()">Verify last modified time</button>
     <p class="foot-note">ENG0018 Computer Laboratory 2026/27 · Conference paper: Sleep Tracking Technology · Citations follow Cite Them Right Harvard; every in-text citation links to its reference entry and every reference links to its source article.</p>
   </footer>
 </main>
@@ -677,16 +617,15 @@ function toast(msg, kind){
   el.className = 'toast' + (kind ? ' '+kind : '');
   el.textContent = msg;
   toasts.appendChild(el);
-  setTimeout(function(){ el.classList.add('out'); setTimeout(function(){ el.remove(); }, 350); }, 3600);
+  setTimeout(function(){ el.classList.add('out'); setTimeout(function(){ el.remove(); }, 350); }, 3200);
 }
 
 /* ---------- reveal + nav state + progress ---------- */
 var sections = Array.prototype.slice.call(document.querySelectorAll('.section'));
 if('IntersectionObserver' in window){
-  document.body.classList.add('io');
   var ro = new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('revealed'); ro.unobserve(e.target); } });
-  }, {threshold:.06});
+  }, {threshold:.08});
   sections.forEach(function(s){ ro.observe(s); });
   var links = Array.prototype.slice.call(document.querySelectorAll('#navlinks a'));
   var no = new IntersectionObserver(function(es){
@@ -709,13 +648,12 @@ function onScroll(){
 }
 window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-/* ---------- anchor jumps ---------- */
+/* ---------- anchor jumps: offset below fixed nav + flash + return pill ---------- */
 var returnPill = document.getElementById('returnPill'), returnTarget = null;
 function navOffset(){ return 64 + 22; }
 function smoothTo(el){
   var y = el.getBoundingClientRect().top + window.pageYOffset - navOffset();
-  if('scrollBehavior' in document.documentElement.style){ window.scrollTo({top:y, behavior: reduce ? 'auto' : 'smooth'}); }
-  else { window.scrollTo(0, y); }
+  window.scrollTo({top:y, behavior: reduce ? 'auto' : 'smooth'});
 }
 document.addEventListener('click', function(ev){
   var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
@@ -724,31 +662,21 @@ document.addEventListener('click', function(ev){
   var target = document.getElementById(id);
   if(!target) return;
   ev.preventDefault();
-  try{
-    if(a.classList.contains('cite') || (a.closest('td') && id.indexOf('ref-') === 0)){
-      returnTarget = a;
-      if(returnPill) returnPill.classList.add('show');
-    }
-    smoothTo(target);
-    if(id.indexOf('ref-') === 0){
-      target.classList.remove('flash');
-      void target.offsetWidth;
-      target.classList.add('flash');
-    }
-    if(/^https?:$/.test(location.protocol)){
-      try{ history.replaceState(null, '', '#'+id); }catch(e){}
-    }
-  }catch(e){
-    try{ target.scrollIntoView(); }catch(e2){}
+  if(a.classList.contains('cite') || (a.closest('td') && id.indexOf('ref-') === 0)){
+    returnTarget = a;
+    if(returnPill) returnPill.classList.add('show');
   }
+  smoothTo(target);
+  if(id.indexOf('ref-') === 0){
+    target.classList.remove('flash');
+    void target.offsetWidth;
+    target.classList.add('flash');
+  }
+  if(history.replaceState) history.replaceState(null, '', '#'+id);
 });
 if(returnPill){
   returnPill.addEventListener('click', function(){
-    if(returnTarget){
-      smoothTo(returnTarget);
-      returnTarget.classList.add('flash');
-      setTimeout(function(){ returnTarget.classList.remove('flash'); }, 1200);
-    }
+    if(returnTarget){ smoothTo(returnTarget); returnTarget.classList.add('flash'); setTimeout(function(){ returnTarget.classList.remove('flash'); }, 1200); }
     returnPill.classList.remove('show'); returnTarget = null;
   });
 }
@@ -785,8 +713,9 @@ document.addEventListener('click', function(ev){
     try{ document.execCommand('copy'); done(); }catch(e){ toast('Copy not available in this browser.', 'warn'); }
     ta.remove();
   }
-  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); }
-  else fallback();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
 });
 
 /* ---------- accuracy filters ---------- */
@@ -804,187 +733,61 @@ chips.forEach(function(ch){
 var vf = document.getElementById('videoFrame');
 if(vf){
   var vid = vf.querySelector('video');
-  if(vid) vid.addEventListener('error', function(){ vf.classList.add('failed'); }, true);
+  if(vid){
+    vid.addEventListener('error', function(){ vf.classList.add('failed'); }, true);
+    var src = vid.querySelector('source'); if(src) src.addEventListener('error', function(){ vf.classList.add('failed'); });
+  }
 }
 
-/* ================= WORD COUNT (fixed) ================= */
-var BODY_IDS = ['Abstract','Introduction','UnderstandingSleep','Technology','Sensors','HowTheyWork','FutureDevelopments','Conclusion'];
-var UI_EXCLUDE = '.sec-num, .sec-rule, button, .ref-actions, .acc-toolbar, .acc-note, .js-only, .ref-tools, .ref-empty';
-function cleanText(root){
-  var c = root.cloneNode(true);
-  c.querySelectorAll(UI_EXCLUDE).forEach(function(n){ n.remove(); });
-  return c.textContent.replace(/\s+/g,' ').trim();
-}
-function words(t){ return t ? t.split(' ').length : 0; }
+/* ---------- word count (counts real section text) ---------- */
 function displayWordCount(sectionId){
   var el = document.getElementById(sectionId);
   if(!el) return 0;
-  return words(cleanText(el));
+  var t = el.textContent.trim();
+  return t ? t.split(/\s+/).length : 0;
 }
-var wc = {body:0, tables:0, refs:0};
-function computeWords(){
-  wc.body = 0;
-  BODY_IDS.forEach(function(id){ wc.body += displayWordCount(id); });
-  wc.tables = 0;
-  document.querySelectorAll('#AccuracyResults .acc-group').forEach(function(g){ wc.tables += words(cleanText(g)); });
-  wc.refs = 0;
-  document.querySelectorAll('#refList .cite-text').forEach(function(s){ wc.refs += words(s.textContent.replace(/\s+/g,' ').trim()); });
+function displayTotalWordCount(){
+  var total = 0;
+  sections.forEach(function(s){ total += displayWordCount(s.id); });
+  var out = document.getElementById('totalWordCount');
+  if(out) out.textContent = 'Total word count: ' + total.toLocaleString();
 }
-function setText(id, v){ var e = document.getElementById(id); if(e) e.textContent = v; }
-function renderWords(){
-  var incT = document.getElementById('incTables'), incR = document.getElementById('incRefs');
-  var t = (incT && incT.checked) ? wc.tables : 0;
-  var r = (incR && incR.checked) ? wc.refs : 0;
-  var total = wc.body + t + r;
-  setText('wcBody', wc.body.toLocaleString());
-  setText('wcTables', wc.tables.toLocaleString());
-  setText('wcRefs', wc.refs.toLocaleString());
-  setText('wcTotal', total.toLocaleString());
-  setText('wcRead', String(Math.max(1, Math.round(wc.body/200))));
-  var line = document.getElementById('totalWordCount');
-  if(line) line.textContent = 'Total word count: ' + total.toLocaleString() +
-    '  (body ' + wc.body.toLocaleString() + ' + tables ' + t.toLocaleString() + ' + references ' + r.toLocaleString() + ')';
-}
-function displayTotalWordCount(){ computeWords(); renderWords(); }
-var incT = document.getElementById('incTables'), incR = document.getElementById('incRefs');
-if(incT) incT.addEventListener('change', renderWords);
-if(incR) incR.addEventListener('change', renderWords);
 
-/* ================= LAST MODIFIED (fixed) ================= */
-var GH_USER = 'nr0025', GH_REPO = 'FY0025', LM_KEY = 'sleeplab.manualModified';
-var remote = null, manual = null;
-function readManual(){ try{ var v = localStorage.getItem(LM_KEY); return v ? new Date(v) : null; }catch(e){ return null; } }
-function docDate(){
-  var d = new Date(document.lastModified);
-  if(isNaN(d.getTime()) || d.getFullYear() < 2001) return null;
-  return d;
-}
-function fmt(d){
-  return d.toLocaleString(undefined, {year:'numeric', month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit'});
-}
-function rel(d){
-  var diff = Date.now() - d.getTime();
-  if(diff < 0) return 'date is in the future';
-  var m = Math.round(diff/60000);
-  if(m < 1) return 'just now';
-  if(m < 60) return m + ' min ago';
-  var h = Math.round(m/60); if(h < 24) return h + (h>1?' hours':' hour') + ' ago';
-  var dd = Math.round(h/24); if(dd < 30) return dd + (dd>1?' days':' day') + ' ago';
-  var mo = Math.round(dd/30); if(mo < 12) return mo + (mo>1?' months':' month') + ' ago';
-  var y = Math.round(mo/12); return y + (y>1?' years':' year') + ' ago';
-}
-function toLocalInput(d){
-  function p(n){ return String(n).padStart(2,'0'); }
-  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());
-}
-function setBadge(kind, label){
-  var b = document.getElementById('lmSource');
-  if(!b) return;
-  b.className = 'badge ' + kind;
-  b.textContent = label;
-}
-function renderLM(){
-  var d = manual || (remote && remote.date) || docDate();
-  var kind = manual ? 'manual' : (remote ? remote.kind : (docDate() ? 'doc' : 'none'));
-  var labels = {github:'GitHub commit', server:'Server header', doc:'File mtime', manual:'Manual override', none:'Unavailable'};
-  setBadge(kind, labels[kind]);
-  var out = document.getElementById('last-updated');
-  if(out) out.textContent = d ? fmt(d) : 'Unknown — set a date manually below.';
-  var relEl = document.getElementById('lmRel');
-  if(relEl) relEl.textContent = d ? rel(d) : '';
-  var meta = document.getElementById('lmMeta');
-  if(meta) meta.textContent = manual
-    ? 'stored in this browser · repo ' + GH_USER + '/' + GH_REPO
-    : (remote ? remote.meta : (docDate() ? 'document.lastModified · repo ' + GH_USER + '/' + GH_REPO : 'no source available'));
-  var input = document.getElementById('lmInput');
-  if(input && d && !input.value) input.value = toLocalInput(d);
-}
-async function probeRemote(){
-  var reason = '';
-  if(navigator.onLine){
-    try{
-      var r = await fetch('https://api.github.com/repos/' + GH_USER + '/' + GH_REPO + '/commits?per_page=1',
-        {headers:{'Accept':'application/vnd.github.v3+json'}});
-      if(r.status === 403 || r.status === 429) throw {code:'rate'};
-      if(r.status === 404) throw {code:'404'};
-      if(!r.ok) throw {code:'http', status:r.status};
-      var j = await r.json();
-      if(!Array.isArray(j) || !j.length) throw {code:'empty'};
-      return {date:new Date(j[0].commit.committer.date), kind:'github',
-        meta:'GitHub commit ' + String(j[0].sha).slice(0,7) + ' · ' + GH_USER + '/' + GH_REPO};
-    }catch(e){
-      reason = (e && e.code === 'rate') ? 'GitHub API rate-limited'
-        : (e && e.code === '404') ? 'repo not public / not found (404)'
-        : (e && e.code === 'empty') ? 'no commits returned'
-        : (e && e.code === 'http') ? 'GitHub HTTP ' + e.status
-        : 'GitHub unreachable';
-    }
-  } else { reason = 'offline'; }
-  if(/^https?:$/.test(location.protocol)){
-    try{
-      var hr = await fetch(location.href, {method:'HEAD', cache:'no-store'});
-      var h = hr.headers.get('Last-Modified');
-      if(h){
-        var d = new Date(h);
-        if(!isNaN(d.getTime())) return {date:d, kind:'server', meta:'server Last-Modified header' + (reason ? ' · ' + reason : '')};
-      }
-    }catch(e){}
-  }
-  var dd = docDate();
-  if(dd) return {date:dd, kind:'doc', meta:'document.lastModified' + (reason ? ' · ' + reason : '')};
-  throw {code:'none', reason:reason};
-}
+/* ---------- GitHub last modified ---------- */
 async function getLastUpdatedTime(){
+  var username = 'nr0025', repo = 'FY0025';
+  var url = 'https://api.github.com/repos/' + username + '/' + repo + '/commits';
   var out = document.getElementById('last-updated');
-  if(out) out.textContent = 'Checking…';
-  try{ remote = await probeRemote(); }
-  catch(e){ remote = null; }
-  renderLM();
-  return remote;
+  try{
+    var response = await fetch(url, {method:'GET', headers:{'Accept':'application/vnd.github.v3+json'}});
+    if(!response.ok) throw new Error('Error fetching data: ' + response.status);
+    var commits = await response.json();
+    if(commits && commits.length > 0){
+      var d = new Date(commits[0].commit.committer.date);
+      if(out) out.textContent = 'Last modified time: ' + d.toLocaleString();
+    }else{
+      if(out) out.textContent = 'No commits found in the repository.';
+    }
+  }catch(error){
+    console.error('Error fetching the last updated time:', error);
+    if(out) out.textContent = 'Last modified time unavailable offline — repository: ' + username + '/' + repo;
+  }
 }
 async function verifyLastUpdatedTime(){
-  var btn = document.getElementById('lmVerify');
-  if(btn){ btn.disabled = true; btn.textContent = 'Verifying…'; }
-  var r = await getLastUpdatedTime();
-  if(btn){ btn.disabled = false; btn.textContent = 'Verify last modified'; }
-  if(manual){ toast('Manual override active. Remote check: ' + (r ? fmt(r.date) : 'unavailable'), 'warn'); }
-  else if(r){ toast('Verified via ' + r.kind + ': ' + fmt(r.date)); }
-  else { toast('Could not verify remotely — set a manual date if needed.', 'err'); }
+  var out = document.getElementById('last-updated');
+  if(out) out.textContent = 'Verifying…';
+  await getLastUpdatedTime();
+  toast('Last modified time checked against the GitHub API.');
 }
-var lmSave = document.getElementById('lmSave'), lmClear = document.getElementById('lmClear'), lmInput = document.getElementById('lmInput');
-if(lmSave) lmSave.addEventListener('click', function(){
-  if(!lmInput || !lmInput.value){ toast('Pick a date and time first.', 'warn'); return; }
-  var d = new Date(lmInput.value);
-  if(isNaN(d.getTime())){ toast('That date could not be read.', 'err'); return; }
-  manual = d;
-  try{ localStorage.setItem(LM_KEY, d.toISOString()); }catch(e){}
-  renderLM();
-  toast('Manual last-modified date saved in this browser.');
-});
-if(lmClear) lmClear.addEventListener('click', function(){
-  manual = null;
-  try{ localStorage.removeItem(LM_KEY); }catch(e){}
-  if(lmInput) lmInput.value = '';
-  renderLM();
-  toast('Manual override cleared — using remote sources.', 'warn');
-});
-setInterval(function(){ renderLM(); }, 60000);
-
 window.getLastUpdatedTime = getLastUpdatedTime;
 window.verifyLastUpdatedTime = verifyLastUpdatedTime;
-window.displayWordCount = displayWordCount;
-window.displayTotalWordCount = displayTotalWordCount;
 
 /* ---------- init ---------- */
-function init(){
-  manual = readManual();
+window.onload = function(){
   getLastUpdatedTime();
   displayTotalWordCount();
   filterRefs();
-}
-if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', init); }
-else { init(); }
-window.onload = function(){ displayTotalWordCount(); };
+};
 })();
 </script>
 </body>
