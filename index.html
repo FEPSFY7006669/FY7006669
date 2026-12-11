@@ -11,36 +11,131 @@
     <!-- External W3Schools CSS -->
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
 
-    <!-- Google Charts API -->
-    <script src="https://www.gstatic.com/charts/loader.js"></script>
-
     <!-- Styling -->
     <style>
         body {
-            background-color: #FFFFFF;
-            margin: 30px;
-            font-family: Arial, sans-serif;
+            background: #f3f7fb;
+            margin: 0;
+            padding: 32px 16px;
+            color: #1f2937;
+            font-family: "Segoe UI", Arial, sans-serif;
             line-height: 1.6;
         }
 
+        .page-shell {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px 48px 40px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.10);
+        }
+
+        img {
+            display: block;
+            margin: 0 auto 28px;
+            border-radius: 12px;
+        }
+
         table {
-            font-family: Arial, sans-serif;
+            font-family: "Segoe UI", Arial, sans-serif;
             border-collapse: collapse;
-            width: 40%;
+            width: min(100%, 700px);
+            margin: 22px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.08);
         }
 
         td, th {
-            border: 1px solid #dddddd;
-            text-align: left;
-            padding: 8px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            padding: 10px 14px;
         }
 
         tr:nth-child(even) {
-            background-color: #dddddd;
+            background-color: #f8fafc;
+        }
+
+        table a {
+            color: #285ea8;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        table a:hover {
+            text-decoration: underline;
+        }
+
+        .accuracy-table {
+            width: 100%;
+            margin: 14px auto 34px;
+            table-layout: fixed;
+        }
+
+        .accuracy-table th,
+        .accuracy-table td {
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+        }
+
+        .accuracy-table th {
+            background: #dbeafe;
+            color: #173f73;
+            text-align: center;
+        }
+
+        .accuracy-table tr:nth-child(even) {
+            background-color: #f8fafc;
         }
 
         p.ex1 {
-            margin-left: 50px;
+            margin-left: 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            text-align: center;
+        }
+
+        h1 {
+            margin: 12px 0 4px;
+            color: #173f73;
+            font-size: clamp(1.7rem, 4vw, 2.25rem);
+        }
+
+        h2,
+        h3 {
+            color: #24578a;
+        }
+
+        h3 {
+            margin-top: 34px;
+            font-size: 1.45rem;
+        }
+
+        h4 {
+            margin-top: 24px;
+            color: #344a63;
+        }
+
+        p {
+            max-width: 850px;
+            margin: 14px auto;
+        }
+
+        ul {
+            max-width: 850px;
+            margin: 12px auto 20px;
+            padding: 14px 28px 14px 52px;
+            background: #f8fafc;
+            border-left: 4px solid #77a8d8;
+            border-radius: 8px;
         }
 
         .mySlides {
@@ -48,37 +143,80 @@
         }
 
         video {
+            display: block;
             max-width: 100%;
             height: auto;
+            margin: 18px auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
         }
 
         pre {
             white-space: pre-wrap;
-            font-family: Arial, sans-serif;
+            max-width: 850px;
+            margin: 14px auto;
+            padding: 16px 20px;
+            border-radius: 10px;
+            background: #f8fafc;
+            font-family: "Segoe UI", Arial, sans-serif;
         }
 
-        #chart_div {
-            width: 600px;
-            max-width: 100%;
-            height: 400px;
+        hr {
+            border: 0;
+            border-top: 1px solid #dbe4ee;
+            margin: 30px 0;
+        }
+
+        #totalWordCount,
+        #last-updated {
+            text-align: center;
+        }
+
+        button {
+            display: block;
+            margin: 14px auto 0;
+            padding: 10px 18px;
+            border: 0;
+            border-radius: 999px;
+            background: #285ea8;
+            color: #ffffff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1f4f91;
         }
 
         @media screen and (max-width: 600px) {
             body {
-                margin: 12px;
+                padding: 0;
+            }
+
+            .page-shell {
+                padding: 16px 18px 30px;
+                border: 0;
+                border-radius: 0;
+                box-shadow: none;
             }
 
             table {
                 width: 100%;
+            }
+
+            ul,
+            pre {
+                padding-left: 38px;
             }
         }
     </style>
 </head>
 
 <body>
+    <main class="page-shell">
 
     <!-- University Web Banner -->
-    <img src="WebBanner.png" alt="Banner"
+    <img src="WebBanner2026.png" alt="University web banner"
          style="width:100%; max-width:1200px; height:auto;">
 
     <!-- Page Headers -->
@@ -146,6 +284,10 @@
 
         <tr>
             <td><a href="#Conclusion">Conclusion</a></td>
+        </tr>
+
+        <tr>
+            <td><a href="#AccuracyResults">Accuracy results</a></td>
         </tr>
 
         <tr>
@@ -537,22 +679,230 @@ But what is the most accurate technology to track sleep and how does the technol
 
     <hr>
 
-    <!-- GOOGLE CHART -->
+    <!-- SECTION 9: ACCURACY RESULTS -->
 
-    <h3>Sleep Tracking Technology Comparison</h3>
+    <h3 id="AccuracyResults">Accuracy results</h3>
 
-    <p>
-        The chart shows the general order of sleep-tracking
-        accuracy discussed in this article. It is an illustrative
-        ranking, not measured accuracy percentages.
-    </p>
+    <h4>1.1 Smartwatches</h4>
+    <table class="accuracy-table">
+        <tr>
+            <th>Technology</th>
+            <th>Sensors Used</th>
+            <th>Advantages</th>
+            <th>Disadvantages</th>
+            <th>Accuracy</th>
+            <th>Research Evidence</th>
+        </tr>
+        <tr>
+            <td>Apple Watch Series</td>
+            <td>Accelerometer, PPG</td>
+            <td>Tracks sleep well</td>
+            <td>May confuse sleep stages</td>
+            <td>97% sleep; 86.1% light, 50.5% deep, 82.5% REM</td>
+            <td>Robbins et al. (2024)</td>
+        </tr>
+        <tr>
+            <td>Fitbit Sense 2</td>
+            <td>Accelerometer, PPG, temperature</td>
+            <td>Uses multiple signals</td>
+            <td>Can misclassify deep sleep</td>
+            <td>95% sleep; 78.0% light, 61.7% deep, 67.3% REM</td>
+            <td>Robbins et al. (2024)</td>
+        </tr>
+        <tr>
+            <td>Garmin Watch</td>
+            <td>Accelerometer, PPG</td>
+            <td>Tracks movement and HR</td>
+            <td>No brain signal</td>
+            <td>89% agreement; 50% stages</td>
+            <td>de Zambotti et al. (2022)</td>
+        </tr>
+    </table>
 
-    <div id="chart_div"></div>
+    <h4>1.2 Smart Rings</h4>
+    <table class="accuracy-table">
+        <tr>
+            <th>Technology</th>
+            <th>Sensors Used</th>
+            <th>Advantages</th>
+            <th>Disadvantages</th>
+            <th>Accuracy</th>
+            <th>Research Evidence</th>
+        </tr>
+        <tr>
+            <td>Oura Ring Gen 3</td>
+            <td>PPG, accelerometer, temperature</td>
+            <td>Multiple sensors</td>
+            <td>No brain signal</td>
+            <td>95% sleep; 78.2% light, 79.5% deep, 76.0% REM</td>
+            <td>Robbins et al. (2024)</td>
+        </tr>
+        <tr>
+            <td>Oura Ring Gen 2</td>
+            <td>PPG, accelerometer, temperature</td>
+            <td>Tracks HR &amp; movement</td>
+            <td>Can misclassify stages</td>
+            <td>89% sleep; 61% stages</td>
+            <td>de Zambotti et al. (2022)</td>
+        </tr>
+    </table>
+
+    <h4>1.3 EEG Sleep Headbands</h4>
+    <table class="accuracy-table">
+        <tr>
+            <th>Technology</th>
+            <th>Sensors Used</th>
+            <th>Advantages</th>
+            <th>Disadvantages</th>
+            <th>Accuracy</th>
+            <th>Research Evidence</th>
+        </tr>
+        <tr>
+            <td>Dreem Headband</td>
+            <td>EEG, PPG, accelerometer</td>
+            <td>Measures brain activity</td>
+            <td>Can be uncomfortable</td>
+            <td>83.5% stages (86.4% experts)</td>
+            <td>Arnal et al. (2020)</td>
+        </tr>
+    </table>
+
+    <h4>2. Non-Wearable Technologies</h4>
+    <table class="accuracy-table">
+        <tr>
+            <th>Technology</th>
+            <th>Sensors Used</th>
+            <th>Advantages</th>
+            <th>Disadvantages</th>
+            <th>Accuracy</th>
+            <th>Research Evidence</th>
+        </tr>
+        <tr>
+            <td>Under-mattress (EMFIT QS)</td>
+            <td>Pressure sensor</td>
+            <td>No wearable needed</td>
+            <td>Inaccurate sleep times</td>
+            <td>Kappa 0.13</td>
+            <td>Kholghi et al. (2022)</td>
+        </tr>
+        <tr>
+            <td>Under-mattress (EarlySense)</td>
+            <td>Piezoelectric</td>
+            <td>Tracks breathing</td>
+            <td>Limited stage detail</td>
+            <td>96.1% HR, 93.3% breath</td>
+            <td>Contact-Free (2017)</td>
+        </tr>
+        <tr>
+            <td>Mattress (Beddy)</td>
+            <td>Pressure sensor</td>
+            <td>Tracks movement</td>
+            <td>Varies by model</td>
+            <td>ICC 0.998</td>
+            <td>Hsiou et al. (2022)</td>
+        </tr>
+        <tr>
+            <td>Radar (Somnofy)</td>
+            <td>Radar sensor</td>
+            <td>No contact</td>
+            <td>Affected by movement</td>
+            <td>75–78% stages</td>
+            <td>Paalasmaa et al. (2020)</td>
+        </tr>
+        <tr>
+            <td>Radar (ResMed S+)</td>
+            <td>Radar sensor</td>
+            <td>Tracks breathing</td>
+            <td>Stage accuracy varies</td>
+            <td>No single %</td>
+            <td>Chinoy et al. (2021)</td>
+        </tr>
+        <tr>
+            <td>Sound Sensors</td>
+            <td>Microphone</td>
+            <td>Detects snoring</td>
+            <td>Background noise</td>
+            <td>No single %</td>
+            <td>Review (2021)</td>
+        </tr>
+    </table>
+
+    <h4>3. Polysomnography (PSG)</h4>
+    <table class="accuracy-table">
+        <tr>
+            <th>Technology</th>
+            <th>Sensors Used</th>
+            <th>Advantages</th>
+            <th>Disadvantages</th>
+            <th>Accuracy</th>
+            <th>Research Evidence</th>
+        </tr>
+        <tr>
+            <td>PSG</td>
+            <td>EEG, EOG, EMG, ECG, airflow, oximeter</td>
+            <td>Most complete measurement</td>
+            <td>Complex and expensive</td>
+            <td>Kappa = 0.76</td>
+            <td>Lee et al. (2022)</td>
+        </tr>
+    </table>
+
+    <h4>4. Smartphone Applications</h4>
+    <table class="accuracy-table">
+        <tr>
+            <th>Application</th>
+            <th>Sensors Used</th>
+            <th>Advantages</th>
+            <th>Disadvantages</th>
+            <th>Accuracy</th>
+            <th>Research Evidence</th>
+        </tr>
+        <tr>
+            <td>Sleep Time (Axonio)</td>
+            <td>Accelerometer, microphone</td>
+            <td>Easy to use</td>
+            <td>Poor stage detection</td>
+            <td>85.9% wake, 85.0% deep</td>
+            <td>2015 Study</td>
+        </tr>
+        <tr>
+            <td>Sleep Cycle (accelerometer)</td>
+            <td>Accelerometer</td>
+            <td>Tracks movement</td>
+            <td>Stillness ≠ sleep</td>
+            <td>No %</td>
+            <td>Fino et al. (2020)</td>
+        </tr>
+        <tr>
+            <td>Sleep Cycle (microphone)</td>
+            <td>Microphone</td>
+            <td>Detects snoring</td>
+            <td>Noise affects results</td>
+            <td>No %</td>
+            <td>Fino et al. (2020)</td>
+        </tr>
+        <tr>
+            <td>Sense</td>
+            <td>Microphone, motion</td>
+            <td>Tracks sound</td>
+            <td>Can't detect REM</td>
+            <td>No %</td>
+            <td>Fino et al. (2020)</td>
+        </tr>
+        <tr>
+            <td>Smart Alarm</td>
+            <td>Motion, sound</td>
+            <td>Better sleep time</td>
+            <td>May overestimate sleep stage</td>
+            <td>No %</td>
+            <td>Fino et al. (2020)</td>
+        </tr>
+    </table>
 
     <br>
     <hr>
 
-    <!-- SECTION 9: REFERENCES -->
+    <!-- SECTION 10: REFERENCES -->
 
     <h3 id="References">References</h3>
 
@@ -600,46 +950,7 @@ But what is the most accurate technology to track sleep and how does the technol
 
     <script>
 
-        // --- 1. GOOGLE CHARTS SCRIPT ---
-
-        google.charts.load('current', {
-            'packages': ['corechart']
-        });
-
-        google.charts.setOnLoadCallback(drawChart);
-
-        function drawChart() {
-
-            var data = google.visualization.arrayToDataTable([
-                ['Technology', 'Illustrative ranking'],
-                ['Polysomnography (PSG)', 4],
-                ['Wearables', 3],
-                ['Non-Wearables', 2],
-                ['Smartphone Apps', 1]
-            ]);
-
-            var options = {
-                title: 'Relative Sleep Tracking Accuracy',
-                hAxis: {
-                    title: 'Illustrative ranking (not percentages)',
-                    minValue: 0,
-                    maxValue: 4
-                },
-                vAxis: {
-                    title: 'Technology'
-                },
-                legend: 'none'
-            };
-
-            var chart = new google.visualization.BarChart(
-                document.getElementById('chart_div')
-            );
-
-            chart.draw(data, options);
-        }
-
-
-        // --- 2. GITHUB LAST MODIFIED TIME STAMP SCRIPT ---
+        // --- 1. GITHUB LAST MODIFIED TIME STAMP SCRIPT ---
 
         async function getLastUpdatedTime() {
 
@@ -706,7 +1017,7 @@ But what is the most accurate technology to track sleep and how does the technol
         }
 
 
-        // --- 3. WORD COUNT CALCULATOR SCRIPT ---
+        // --- 2. WORD COUNT CALCULATOR SCRIPT ---
 
         function displayWordCount(sectionId) {
 
@@ -735,6 +1046,7 @@ But what is the most accurate technology to track sleep and how does the technol
                 'HowTheyWork',
                 'FutureDevelopments',
                 'Conclusion',
+                'AccuracyResults',
                 'References'
             ];
 
@@ -760,6 +1072,6 @@ But what is the most accurate technology to track sleep and how does the technol
         };
 
     </script>
-
+    </main>
 </body>
 </html>
