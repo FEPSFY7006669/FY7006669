@@ -171,6 +171,23 @@
             text-align: center;
         }
 
+        #commit-evidence {
+            text-align: center;
+            font-size: 0.82rem;
+            color: #5b6b82;
+            margin: 6px auto 0;
+        }
+
+        #commit-evidence a {
+            color: #285ea8;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        #commit-evidence a:hover {
+            text-decoration: underline;
+        }
+
         button {
             display: block;
             margin: 14px auto 0;
@@ -1078,11 +1095,13 @@ But what is the most accurate technology to track sleep and how does the technol
 
     <hr>
 
-    <!-- LAST MODIFIED TIME DISPLAY -->
+    <!-- LAST MODIFIED TIME DISPLAY (Lab H3, LO 3.3) -->
 
     <div id="last-updated">
         Loading last update time...
     </div>
+
+    <p id="commit-evidence"></p>
 
     <button id="verifyButton" onclick="verifyLastUpdatedTime()">
         Verify Last Modified Time
@@ -1092,47 +1111,27 @@ But what is the most accurate technology to track sleep and how does the technol
 
     <script>
 
-        // --- 1. LAST MODIFIED TIME SCRIPT ---
+        // --- 1. GITHUB LAST MODIFIED TIME STAMP SCRIPT (LO 3.3) ---
         //
-        // Resolves the real last-modified time of THIS page, trying three
-        // sources in order and reporting which one it used:
+        // Lab H3 requires the page to display the timestamp of the MOST
+        // RECENT COMMIT fetched live from the GitHub API, plus a
+        // "Verify Last Modified Time" button that re-fetches it, proving
+        // the value is API-sourced and not manually typed in.
         //
-        //   1. GitHub  - the most recent commit that changed this file
-        //                (this is the true edit time of the document).
-        //   2. Server  - the Last-Modified HTTP header for this page
-        //                (on GitHub Pages this is the last deploy time).
-        //   3. Local   - document.lastModified, i.e. the file's own
-        //                timestamp when the page is opened from disk.
+        // GitHub is therefore the only source used here. Nothing is
+        // hard-coded, cached or entered by hand.
         //
-        // If none of them can be trusted it says so, rather than
-        // inventing a time.
+        // Replace these two values with your own GitHub details.
+        // The repository must be PUBLIC - private repos return 404.
 
-        const GH_USERNAME = 'nr0025';
-        const GH_REPO = 'FY0025';
+        const username = 'nr0025';
+        const repo = 'FY0025';
 
-
-        function pageFileName() {
-
-            const path = window.location.pathname;
-            const file = path.substring(path.lastIndexOf('/') + 1);
-
-            return (file && file.indexOf('.') !== -1) ? file : 'index.html';
-        }
+        const url =
+            `https://api.github.com/repos/${username}/${repo}/commits`;
 
 
-        function formatStamp(date) {
-
-            return date.toLocaleString(undefined, {
-                year: 'numeric',
-                month: 'short',
-                day: '2-digit',
-                hour: '2-digit',
-                minute: '2-digit'
-            });
-        }
-
-
-        function setLastUpdated(text) {
+        function setTimestampText(text) {
 
             const output = document.getElementById('last-updated');
 
@@ -1140,150 +1139,123 @@ But what is the most accurate technology to track sleep and how does the technol
         }
 
 
-        // Source 1: last GitHub commit touching this specific file.
-        async function lastModifiedFromGitHub() {
+        // Shows the commit the timestamp came from, so the examiner can
+        // open it on GitHub and confirm the value is genuinely API-sourced.
+        function setCommitEvidence(commit) {
 
-            const url =
-                `https://api.github.com/repos/${GH_USERNAME}/${GH_REPO}/commits` +
-                `?path=${encodeURIComponent(pageFileName())}&per_page=1`;
+            const evidence = document.getElementById('commit-evidence');
+
+            if (!evidence) return;
+
+            evidence.textContent = '';
+
+            if (!commit) return;
+
+            evidence.appendChild(
+                document.createTextNode('Source: GitHub API · commit ')
+            );
+
+            const link = document.createElement('a');
+            link.href = commit.html_url;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = String(commit.sha).substring(0, 7);
+            evidence.appendChild(link);
+
+            const firstLine = (commit.commit.message || '').split('\n')[0];
+
+            evidence.appendChild(
+                document.createTextNode(' · ' + firstLine)
+            );
+        }
+
+
+        // Fetches the newest commit from the repository.
+        async function fetchLatestCommit() {
 
             const response = await fetch(url, {
                 method: 'GET',
+                cache: 'no-store',
                 headers: {
                     'Accept': 'application/vnd.github.v3+json'
                 }
             });
 
             if (response.status === 403 || response.status === 429) {
-                throw new Error('GitHub API rate limit reached');
+
+                const reset = response.headers.get('x-ratelimit-reset');
+                let resetNote = '';
+
+                if (reset) {
+                    const resetDate = new Date(Number(reset) * 1000);
+                    if (!isNaN(resetDate.getTime())) {
+                        resetNote =
+                            ' Resets at ' + resetDate.toLocaleTimeString() + '.';
+                    }
+                }
+
+                throw new Error(
+                    'GitHub API rate limit reached ' +
+                    '(60 requests per hour per IP).' + resetNote
+                );
             }
 
             if (response.status === 404) {
-                throw new Error('repository or file not found (is it private?)');
+                throw new Error(
+                    `repository "${username}/${repo}" not found - ` +
+                    'check the spelling, or make the repository public'
+                );
             }
 
             if (!response.ok) {
-                throw new Error(`GitHub responded ${response.status}`);
+                throw new Error(
+                    `GitHub API responded ${response.status} ` +
+                    response.statusText
+                );
             }
 
             const commits = await response.json();
 
             if (!Array.isArray(commits) || commits.length === 0) {
-                throw new Error('no commits found for this file');
+                throw new Error('no commits found in the repository');
             }
 
             const commit = commits[0];
             const date = new Date(commit.commit.committer.date);
 
             if (isNaN(date.getTime())) {
-                throw new Error('unreadable commit date');
+                throw new Error('the commit date could not be read');
             }
 
-            return {
-                date: date,
-                source: `GitHub commit ${String(commit.sha).substring(0, 7)}`
-            };
+            return { commit: commit, date: date };
         }
 
 
-        // Source 2: the server's Last-Modified header for this page.
-        async function lastModifiedFromServer() {
-
-            if (!/^https?:$/.test(window.location.protocol)) {
-                throw new Error('page is not served over http(s)');
-            }
-
-            const response = await fetch(window.location.href, {
-                method: 'HEAD',
-                cache: 'no-store'
-            });
-
-            const header = response.headers.get('Last-Modified');
-
-            if (!header) {
-                throw new Error('server sent no Last-Modified header');
-            }
-
-            const date = new Date(header);
-
-            if (isNaN(date.getTime())) {
-                throw new Error('unreadable Last-Modified header');
-            }
-
-            return {
-                date: date,
-                source: 'server Last-Modified header'
-            };
-        }
-
-
-        // Source 3: the document's own timestamp (file mtime on disk).
-        function lastModifiedFromDocument() {
-
-            const date = new Date(document.lastModified);
-
-            if (isNaN(date.getTime())) {
-                throw new Error('no document timestamp available');
-            }
-
-            // Browsers report "now" when the server sends no Last-Modified
-            // header, which would falsely look like a fresh edit.
-            if (Math.abs(Date.now() - date.getTime()) < 60000) {
-                throw new Error('document timestamp is only the page-load time');
-            }
-
-            return {
-                date: date,
-                source: 'local file timestamp'
-            };
-        }
-
-
-        async function resolveLastModified() {
-
-            const sources = [
-                lastModifiedFromGitHub,
-                lastModifiedFromServer,
-                lastModifiedFromDocument
-            ];
-
-            const problems = [];
-
-            for (const source of sources) {
-
-                try {
-                    return await source();
-                } catch (error) {
-                    problems.push(error.message);
-                }
-            }
-
-            throw new Error(problems.join('; '));
-        }
-
-
+        // Called on page load, and again by the verify button.
         async function getLastUpdatedTime() {
 
-            setLastUpdated('Checking last modified time...');
+            setTimestampText('Loading last update time...');
+            setCommitEvidence(null);
 
             try {
 
-                const result = await resolveLastModified();
+                const result = await fetchLatestCommit();
 
-                setLastUpdated(
-                    `Last Modified Time: ${formatStamp(result.date)} ` +
-                    `(${result.source})`
+                setTimestampText(
+                    `Last Modified Time: ${result.date.toLocaleString()}`
                 );
+
+                setCommitEvidence(result.commit);
 
                 return result;
 
             } catch (error) {
 
                 console.error(
-                    'Could not determine the last modified time:', error
+                    'Error fetching the last updated time:', error
                 );
 
-                setLastUpdated(
+                setTimestampText(
                     `Last Modified Time: unavailable - ${error.message}`
                 );
 
@@ -1292,6 +1264,8 @@ But what is the most accurate technology to track sleep and how does the technol
         }
 
 
+        // Re-fetches from GitHub to confirm the displayed time is accurate
+        // and API-sourced rather than manually entered.
         async function verifyLastUpdatedTime() {
 
             const button = document.getElementById('verifyButton');
@@ -1300,6 +1274,8 @@ But what is the most accurate technology to track sleep and how does the technol
                 button.disabled = true;
                 button.innerText = 'Verifying...';
             }
+
+            setTimestampText('Verifying...');
 
             const result = await getLastUpdatedTime();
 
@@ -1311,23 +1287,26 @@ But what is the most accurate technology to track sleep and how does the technol
             if (result) {
 
                 alert(
-                    `Last modified: ${formatStamp(result.date)}\n` +
-                    `Source: ${result.source}\n` +
-                    `File: ${pageFileName()}`
+                    'Last modified time has been checked against the ' +
+                    'GitHub API.\n\n' +
+                    `Timestamp: ${result.date.toLocaleString()}\n` +
+                    `Commit: ${String(result.commit.sha).substring(0, 7)}\n` +
+                    `Repository: ${username}/${repo}\n` +
+                    'Source: live GitHub API request (not manually entered).'
                 );
 
             } else {
 
                 alert(
-                    'Could not verify the last modified time.\n' +
-                    'Checked: GitHub commits, server Last-Modified header, ' +
-                    'and the local file timestamp.'
+                    'Could not verify against the GitHub API.\n\n' +
+                    'Check that the username and repository are correct ' +
+                    'and that the repository is public, then try again.'
                 );
             }
         }
 
 
-        // --- 2. WORD COUNT CALCULATOR SCRIPT ---
+        // --- 2. WORD COUNT CALCULATOR SCRIPT (LO 3.4) ---
         //
         // Live count of the main article text only.
         //
