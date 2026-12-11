@@ -323,7 +323,9 @@
     <h3 id="Introduction">Introduction</h3>
 
     <pre id="Introduction_InText">
-Sleep aids recovery, memory and health (<a href="#ref-rasch2013">Rasch and Born, 2013</a>), driving many tracking technologies (<a href="#ref-khosla2018">Khosla et al., 2018</a>). Which technology is most accurate, and how does it work?
+Sleep is an important aspect in our lives. It helps our body to recover from the long day and improves memory and overall health (<a href="#ref-rasch2013">Rasch and Born, 2013</a>). With sleep being so vital in our lives there are also many different technologies to track sleep (<a href="#ref-khosla2018">Khosla et al., 2018</a>).
+
+But what is the most accurate technology to track sleep and how does the technology track it?
     </pre>
 
     <hr>
@@ -333,22 +335,37 @@ Sleep aids recovery, memory and health (<a href="#ref-rasch2013">Rasch and Born,
     <h3 id="UnderstandingSleep">Understanding sleep</h3>
 
     <p>
-        Sleep comprises NREM (Non-Rapid Eye Movement) and REM (Rapid Eye Movement)
+        There are two main types of sleep that our bodies go
+        through. They are NREM (Non-Rapid Eye Movement) and
+        REM (Rapid Eye Movement)
         (<a href="#ref-berry2023">Berry et al., 2023</a>).
     </p>
 
-    <p><b>NREM has three stages:</b></p>
+    <p><b>NREM sleep has three stages:</b></p>
 
     <ul>
-        <li>N1 (lightest, body relaxes).</li>
-        <li>N2 (heart rate/temperature drop) (<a href="#ref-dezambotti2019a">de Zambotti et al., 2019a</a>).</li>
-        <li>N3 (deep sleep).</li>
+        <li>N1 – The lightest stage of sleep. Body relaxes.</li>
+
+        <li>
+            N2 – More relaxed in this stage. Your heart rate will
+            slow down, and body temperature will drop
+            (<a href="#ref-dezambotti2019a">de Zambotti et al., 2019a</a>).
+        </li>
+
+        <li>N3 – This is deep sleep.</li>
     </ul>
 
     <p>
-        REM involves most dreaming (<a href="#ref-siclari2017">Siclari et al., 2017</a>).
-        Sleep cycles through these stages nightly (<a href="#ref-berry2023">Berry et al., 2023</a>);
-        tracking them reveals sleep quality (<a href="#ref-dezambotti2019a">de Zambotti et al., 2019a</a>).
+        REM sleep is when you dream the most
+        (<a href="#ref-siclari2017">Siclari et al., 2017</a>).
+    </p>
+
+    <p>
+        Throughout the night the sleep will cycle through these
+        stages (<a href="#ref-berry2023">Berry et al., 2023</a>).
+        Tracking the sleep cycles will help understand how well
+        someone is sleeping
+        (<a href="#ref-dezambotti2019a">de Zambotti et al., 2019a</a>).
     </p>
 
     <hr>
@@ -371,14 +388,147 @@ Sleep aids recovery, memory and health (<a href="#ref-rasch2013">Rasch and Born,
 
     <h3 id="Sensors">What sensors are used?</h3>
 
+    <h4>Wearables</h4>
+
+    <p><b>Smartwatches, fitness bands and smart rings</b></p>
+
     <ul>
-        <li><b>Wearables (Watches/Rings):</b> Accelerometer (stillness), PPG optical sensor (blood flow, HR, HRV via light absorption), skin temp sensors, pulse oximeters (blood O2 via red/IR LEDs) (<a href="#ref-dezambotti2019a">de Zambotti et al., 2019a</a>).</li>
-        <li><b>EEG Headbands:</b> Forehead dry EEG electrodes (brainwaves), PPG (HR), accelerometer (head movement) (<a href="#ref-arnal2020">Arnal et al., 2020</a>).</li>
-        <li><b>Under-mattress Pads:</b> Ballistocardiograph (BCG) pneumatic/piezoelectric sensors (heartbeat, breathing, turns) (<a href="#ref-kholghi2022">Kholghi et al., 2022</a>); microphones (snoring) (<a href="#ref-klaus2021">Klaus, Stummer and Ruf, 2021</a>).</li>
-        <li><b>Bedside Radar:</b> mmWave radar (chest micro-movements/breathing), ambient light/temp/audio sensors (<a href="#ref-toften2020">Toften et al., 2020</a>).</li>
-        <li><b>Smart Mattresses:</b> Piezoelectric/capacitive force sensors (pressure, HR, breathing), thermal sensors (bed temp) (<a href="#ref-chang2014">Chang et al., 2014</a>).</li>
-        <li><b>Smartphone Apps:</b> Microphone (breathing/snoring) (<a href="#ref-fino2020">Fino et al., 2020</a>), sonar (bed movement) (<a href="#ref-nandakumar2015">Nandakumar, Gollakota and Watson, 2015</a>), accelerometer (movement) (<a href="#ref-bhat2015">Bhat et al., 2015</a>).</li>
-        <li><b>Polysomnography (PSG):</b> Wired scalp EEG (brainwaves), EOG (eyes), EMG (muscle), ECG (heart), nasal cannulas/chest belts (breathing), fingertip pulse oximeter (O2) (<a href="#ref-berry2023">Berry et al., 2023</a>).</li>
+        <li>
+            Accelerometer to detect physical stillness
+            (<a href="#ref-dezambotti2019a">de Zambotti et al., 2019a</a>).
+        </li>
+
+        <li>
+            PPG (photoplethysmography) optical sensor shines green
+            or infrared light into skin to measure blood flow,
+            heart rate, and heart rate variability (HRV)
+            (<a href="#ref-dezambotti2019a">de Zambotti et al., 2019a</a>).
+        </li>
+
+        <li>
+            Skin temperature sensors
+            (<a href="#ref-dezambotti2019a">de Zambotti et al., 2019a</a>).
+        </li>
+
+        <li>
+            Pulse oximeters (red/infrared LEDs) monitor blood
+            oxygen fluctuations
+            (<a href="#ref-dezambotti2019a">de Zambotti et al., 2019a</a>).
+        </li>
+    </ul>
+
+    <p><b>EEG headbands</b></p>
+
+    <ul>
+        <li>
+            Dry electroencephalography (EEG) electrodes placed
+            across the forehead to measure electrical brainwave
+            activity directly (<a href="#ref-arnal2020">Arnal et al., 2020</a>).
+        </li>
+
+        <li>
+            PPG heart rate sensor and an accelerometer for
+            head movement (<a href="#ref-arnal2020">Arnal et al., 2020</a>).
+        </li>
+    </ul>
+
+    <h4>Non-Wearables</h4>
+
+    <p><b>Under-mattress pads</b></p>
+
+    <ul>
+        <li>
+            Ballistocardiograph (BCG) uses pneumatic air-filled
+            bladders and pressure sensors or piezoelectric to
+            detect heartbeat, chest rise from breathing and
+            body turns (<a href="#ref-kholghi2022">Kholghi et al., 2022</a>).
+        </li>
+
+        <li>
+            Microphone for snoring
+            (<a href="#ref-klaus2021">Klaus, Stummer and Ruf, 2021</a>).
+        </li>
+    </ul>
+
+    <p><b>Bedside radar devices</b></p>
+
+    <ul>
+        <li>
+            Low-power millimetre-wave (mmWave) radar emitting
+            from nightstand monitors detects micro-movements
+            from chest expansion using breathing and body turns
+            (<a href="#ref-toften2020">Toften et al., 2020</a>).
+        </li>
+
+        <li>
+            Sensors that track ambient light, temperature and
+            audio to track room conditions
+            (<a href="#ref-toften2020">Toften et al., 2020</a>).
+        </li>
+    </ul>
+
+    <p><b>Smart mattresses and covers</b></p>
+
+    <ul>
+        <li>
+            Piezoelectric or capacitive force sensors in the
+            mattress measure pressure changes, heart rate
+            and breathing rate
+            (<a href="#ref-chang2014">Chang et al., 2014</a>).
+        </li>
+
+        <li>
+            Thermal sensors track bed surface temperature
+            (<a href="#ref-tamura2025">Tamura and Huang, 2025</a>).
+        </li>
+    </ul>
+
+    <h4>Other types</h4>
+
+    <p><b>Smartphone apps</b></p>
+
+    <ul>
+        <li>
+            Microphone to listen to breathing rhythms and snoring
+            (<a href="#ref-fino2020">Fino et al., 2020</a>).
+        </li>
+
+        <li>
+            Sonar technology to measure bed movement
+            (<a href="#ref-nandakumar2015">Nandakumar, Gollakota and Watson, 2015</a>).
+        </li>
+
+        <li>
+            Phone accelerometer to sense bed movement
+            (<a href="#ref-bhat2015">Bhat et al., 2015</a>).
+        </li>
+    </ul>
+
+    <p><b>Clinical sleep studies (Polysomnography)</b>
+        (<a href="#ref-berry2023">Berry et al., 2023</a>)</p>
+
+    <ul>
+        <li>
+            Medical teams use wired surface electrodes on the
+            scalp (EEG) – Brain waves.
+        </li>
+
+        <li>
+            Around the eyes as well (EOG) – Eye movements.
+        </li>
+
+        <li>
+            On the chin/legs (EMG) – Muscle tone.
+        </li>
+
+        <li>
+            ECG chest leads for heart rhythm, nasal airflow
+            cannulas and elastic chest belts for breathing effort.
+        </li>
+
+        <li>
+            Fingertip pulse oximeter for blood oxygen.
+        </li>
     </ul>
 
     <hr>
@@ -579,6 +729,8 @@ Sleep aids recovery, memory and health (<a href="#ref-rasch2013">Rasch and Born,
 <span id="ref-siclari2017">Siclari, F. et al. (2017) 'The neural correlates of dreaming', <i>Nature Neuroscience</i>, 20(6), pp. 872–878. doi: <a href="https://doi.org/10.1038/nn.4545" target="_blank" rel="noopener">10.1038/nn.4545</a>.</span>
 
 <span id="ref-tal2017">Tal, A. et al. (2017) 'Validation of contact-free sleep monitoring device with comparison to polysomnography', <i>Journal of Clinical Sleep Medicine</i>, 13(3), pp. 517–522. doi: <a href="https://doi.org/10.5664/jcsm.6514" target="_blank" rel="noopener">10.5664/jcsm.6514</a>.</span>
+
+<span id="ref-tamura2025">Tamura, T. and Huang, M. (2025) 'Unobtrusive bed monitor state of the art', <i>Sensors</i>, 25(6), 1879. doi: <a href="https://doi.org/10.3390/s25061879" target="_blank" rel="noopener">10.3390/s25061879</a>.</span>
 
 <span id="ref-toften2020">Toften, S. et al. (2020) 'Validation of sleep stage classification using non-contact radar technology and machine learning (Somnofy)', <i>Sleep Medicine</i>, 75, pp. 54–61. doi: <a href="https://doi.org/10.1016/j.sleep.2020.02.022" target="_blank" rel="noopener">10.1016/j.sleep.2020.02.022</a>.</span>
     </pre>
