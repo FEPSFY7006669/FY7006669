@@ -323,7 +323,7 @@
     <h3 id="Introduction">Introduction</h3>
 
     <pre id="Introduction_InText">
-Sleep aids recovery, memory, and health (<a href="#ref-rasch2013">Rasch and Born, 2013</a>). Consequently, many tracking technologies exist (<a href="#ref-khosla2018">Khosla et al., 2018</a>). What is the most accurate sleep tracking technology and how does it work?
+Sleep aids recovery, memory and health (<a href="#ref-rasch2013">Rasch and Born, 2013</a>), driving many tracking technologies (<a href="#ref-khosla2018">Khosla et al., 2018</a>). Which technology is most accurate, and how does it work?
     </pre>
 
     <hr>
@@ -513,12 +513,11 @@ Sleep aids recovery, memory, and health (<a href="#ref-rasch2013">Rasch and Born
     <h3 id="Conclusion">Conclusion</h3>
 
     <p>
-        In conclusion, PSG offers highest sleep/wake and staging accuracy due to its comprehensive sensor array
-        (<a href="#ref-berry2023">Berry et al., 2023</a>). Lacking PSG access, wearables provide the best alternative
-        for sleep/wake tracking (<a href="#ref-robbins2024">Robbins et al., 2024</a>) and moderate staging accuracy
-        (<a href="#ref-schyvens2024">Schyvens et al., 2024</a>). EEG headbands outperform standard wearables in staging
-        by measuring brainwaves directly (<a href="#ref-arnal2020">Arnal et al., 2020</a>). Non-wearables show slightly
-        lower sleep/wake and staging reliability, while smartphone apps perform worst overall
+        PSG gives the highest sleep/wake and staging accuracy via its full sensor array
+        (<a href="#ref-berry2023">Berry et al., 2023</a>). Without PSG, wearables track sleep/wake best
+        (<a href="#ref-robbins2024">Robbins et al., 2024</a>) with moderate staging
+        (<a href="#ref-schyvens2024">Schyvens et al., 2024</a>); EEG headbands stage better still by reading brainwaves
+        (<a href="#ref-arnal2020">Arnal et al., 2020</a>). Non-wearables lag wearables, and apps rank worst
         (<a href="#ref-hsiou2022">Hsiou et al., 2022</a>).
     </p>
 
@@ -608,7 +607,8 @@ Sleep aids recovery, memory, and health (<a href="#ref-rasch2013">Rasch and Born
         // --- WORD COUNT CALCULATOR SCRIPT ---
         //
         // Counts ALL text (headings, paragraphs, tables, lists, and in-text citations)
-        // in the main body sections.
+        // in the main body sections, per Lab H3 LO 3.4 (sections after the Abstract
+        // and before the References).
         //
         // EXCLUDED: Abstract and References sections.
 
@@ -618,12 +618,12 @@ Sleep aids recovery, memory, and health (<a href="#ref-rasch2013">Rasch and Born
 
             // Sections to include in the word count
             const sectionsToCount = [
-                'Introduction', 
-                'UnderstandingSleep', 
-                'Technology', 
-                'Sensors', 
-                'AccuracyResults', 
-                'Conclusion', 
+                'Introduction',
+                'UnderstandingSleep',
+                'Technology',
+                'Sensors',
+                'AccuracyResults',
+                'Conclusion',
                 'FutureDevelopments'
             ];
 
@@ -636,7 +636,7 @@ Sleep aids recovery, memory, and health (<a href="#ref-rasch2013">Rasch and Born
                 if (node.tagName === 'H3') {
                     isCounting = sectionsToCount.includes(node.id);
                 }
-                
+
                 // If we are inside a target section, count its text
                 if (isCounting) {
                     const text = node.textContent.replace(/\s+/g, ' ').trim();
