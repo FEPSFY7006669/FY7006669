@@ -171,21 +171,98 @@
             text-align: center;
         }
 
-        #commit-evidence {
-            text-align: center;
-            font-size: 0.82rem;
-            color: #5b6b82;
-            margin: 6px auto 0;
+        #last-updated {
+            font-weight: 600;
+            color: #173f73;
         }
 
-        #commit-evidence a {
+        #last-updated.is-error {
+            color: #a3282c;
+        }
+
+        #timestamp-hint,
+        #commit-evidence,
+        #api-endpoint {
+            max-width: 850px;
+            margin: 6px auto 0;
+            text-align: center;
+            font-size: 0.84rem;
+            color: #5b6b82;
+        }
+
+        #timestamp-hint {
+            display: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: #fff7ed;
+            border-left: 4px solid #e0a458;
+            text-align: left;
+            color: #6b4a17;
+        }
+
+        #timestamp-hint.show {
+            display: block;
+        }
+
+        #commit-evidence a,
+        #api-endpoint a,
+        #timestamp-hint a {
             color: #285ea8;
             font-weight: 600;
             text-decoration: none;
         }
 
-        #commit-evidence a:hover {
+        #commit-evidence a:hover,
+        #api-endpoint a:hover,
+        #timestamp-hint a:hover {
             text-decoration: underline;
+        }
+
+        #api-endpoint {
+            font-size: 0.78rem;
+            word-break: break-all;
+        }
+
+        .repo-config {
+            max-width: 850px;
+            margin: 18px auto 0;
+            padding: 14px 18px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .repo-config label {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #344a63;
+        }
+
+        .repo-config input {
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 0.9rem;
+            padding: 8px 12px;
+            min-width: 170px;
+            border: 1px solid #cbd8e8;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #1f2937;
+        }
+
+        .repo-config input:focus {
+            outline: none;
+            border-color: #285ea8;
+            box-shadow: 0 0 0 3px rgba(40, 94, 168, 0.15);
         }
 
         button {
@@ -209,6 +286,22 @@
             cursor: default;
         }
 
+        .repo-config button {
+            margin: 0;
+            padding: 9px 16px;
+            font-size: 0.85rem;
+        }
+
+        .repo-config button.secondary {
+            background: #ffffff;
+            color: #285ea8;
+            border: 1px solid #285ea8;
+        }
+
+        .repo-config button.secondary:hover {
+            background: #eaf2fb;
+        }
+
         @media screen and (max-width: 600px) {
             body {
                 padding: 0;
@@ -228,6 +321,10 @@
             ul,
             pre {
                 padding-left: 38px;
+            }
+
+            .repo-config input {
+                min-width: 140px;
             }
         }
     </style>
@@ -1089,13 +1186,13 @@ But what is the most accurate technology to track sleep and how does the technol
 
     <hr>
 
-    <!-- WORD COUNT FEATURE -->
+    <!-- WORD COUNT FEATURE (LO 3.4) -->
 
     <p id="totalWordCount"></p>
 
     <hr>
 
-    <!-- LAST MODIFIED TIME DISPLAY (Lab H3, LO 3.3) -->
+    <!-- LAST MODIFIED TIME DISPLAY (LO 3.3) -->
 
     <div id="last-updated">
         Loading last update time...
@@ -1103,44 +1200,143 @@ But what is the most accurate technology to track sleep and how does the technol
 
     <p id="commit-evidence"></p>
 
+    <div id="timestamp-hint"></div>
+
     <button id="verifyButton" onclick="verifyLastUpdatedTime()">
         Verify Last Modified Time
     </button>
+
+    <p id="api-endpoint"></p>
+
+    <div class="repo-config">
+        <label for="ghUsername">
+            GitHub username
+            <input id="ghUsername" type="text" autocomplete="off"
+                   spellcheck="false" placeholder="your-username">
+        </label>
+
+        <label for="ghRepo">
+            Repository name
+            <input id="ghRepo" type="text" autocomplete="off"
+                   spellcheck="false" placeholder="your-repository">
+        </label>
+
+        <button id="applyRepoButton" class="secondary" type="button">
+            Apply &amp; verify
+        </button>
+
+        <button id="resetRepoButton" class="secondary" type="button">
+            Reset
+        </button>
+    </div>
 
     <!-- JAVASCRIPT IMPLEMENTATION -->
 
     <script>
 
-        // --- 1. GITHUB LAST MODIFIED TIME STAMP SCRIPT (LO 3.3) ---
+        // ============================================================
+        // 1. GITHUB LAST MODIFIED TIME STAMP  (Lab H3, LO 3.3)
+        // ============================================================
         //
-        // Lab H3 requires the page to display the timestamp of the MOST
-        // RECENT COMMIT fetched live from the GitHub API, plus a
-        // "Verify Last Modified Time" button that re-fetches it, proving
-        // the value is API-sourced and not manually typed in.
+        // >>> EDIT THESE TWO LINES TO YOUR OWN GITHUB DETAILS <<<
         //
-        // GitHub is therefore the only source used here. Nothing is
-        // hard-coded, cached or entered by hand.
+        // username = your GitHub account name
+        // repo     = the repository that holds this webpage
         //
-        // Replace these two values with your own GitHub details.
-        // The repository must be PUBLIC - private repos return 404.
+        // The repository MUST be public. GitHub's API returns 404
+        // for private repositories when no token is supplied.
 
-        const username = 'nr0025';
-        const repo = 'FY0025';
+        const DEFAULT_USERNAME = 'nr0025';
+        const DEFAULT_REPO     = 'FY0025';
 
-        const url =
-            `https://api.github.com/repos/${username}/${repo}/commits`;
+        // ------------------------------------------------------------
+        // Everything below reads those values. The timestamp itself is
+        // never typed in by hand: it is always the committer date of the
+        // most recent commit returned live by the GitHub API.
+        // ------------------------------------------------------------
+
+        const REPO_STORAGE_KEY = 'eng0018.timestampRepo';
+
+        let username = DEFAULT_USERNAME;
+        let repo     = DEFAULT_REPO;
 
 
-        function setTimestampText(text) {
-
-            const output = document.getElementById('last-updated');
-
-            if (output) output.innerText = text;
+        function commitsUrl() {
+            return 'https://api.github.com/repos/' +
+                   encodeURIComponent(username) + '/' +
+                   encodeURIComponent(repo) + '/commits';
         }
 
 
-        // Shows the commit the timestamp came from, so the examiner can
-        // open it on GitHub and confirm the value is genuinely API-sourced.
+        function loadRepoSetting() {
+
+            try {
+                const saved = JSON.parse(
+                    localStorage.getItem(REPO_STORAGE_KEY) || 'null'
+                );
+                if (saved && saved.username && saved.repo) {
+                    username = saved.username;
+                    repo     = saved.repo;
+                }
+            } catch (error) {
+                // localStorage can be unavailable (e.g. some file:// contexts).
+            }
+
+            const userField = document.getElementById('ghUsername');
+            const repoField = document.getElementById('ghRepo');
+
+            if (userField) userField.value = username;
+            if (repoField) repoField.value = repo;
+        }
+
+
+        function saveRepoSetting() {
+            try {
+                localStorage.setItem(
+                    REPO_STORAGE_KEY,
+                    JSON.stringify({ username: username, repo: repo })
+                );
+            } catch (error) {
+                // Non-fatal: the page still works for this session.
+            }
+        }
+
+
+        function setTimestampText(text, isError) {
+
+            const output = document.getElementById('last-updated');
+
+            if (!output) return;
+
+            output.innerText = text;
+            output.classList.toggle('is-error', Boolean(isError));
+        }
+
+
+        function showHint(html) {
+
+            const hint = document.getElementById('timestamp-hint');
+
+            if (!hint) return;
+
+            hint.innerHTML = html;
+            hint.classList.add('show');
+        }
+
+
+        function clearHint() {
+
+            const hint = document.getElementById('timestamp-hint');
+
+            if (!hint) return;
+
+            hint.innerHTML = '';
+            hint.classList.remove('show');
+        }
+
+
+        // Shows which commit the time came from, so the examiner can open
+        // it on GitHub and confirm the value really is API-sourced.
         function setCommitEvidence(commit) {
 
             const evidence = document.getElementById('commit-evidence');
@@ -1170,79 +1366,128 @@ But what is the most accurate technology to track sleep and how does the technol
         }
 
 
-        // Fetches the newest commit from the repository.
+        // Shows the exact endpoint being queried, so a failure can be
+        // checked directly in the browser.
+        function setEndpointLink() {
+
+            const endpoint = document.getElementById('api-endpoint');
+
+            if (!endpoint) return;
+
+            endpoint.textContent = '';
+            endpoint.appendChild(document.createTextNode('Querying: '));
+
+            const link = document.createElement('a');
+            link.href = commitsUrl();
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = commitsUrl();
+            endpoint.appendChild(link);
+        }
+
+
+        function repoSettingsUrl() {
+            return 'https://github.com/' + username + '/' + repo +
+                   '/settings';
+        }
+
+
+        // Fetches the most recent commit from the repository.
         async function fetchLatestCommit() {
 
-            const response = await fetch(url, {
-                method: 'GET',
-                cache: 'no-store',
-                headers: {
-                    'Accept': 'application/vnd.github.v3+json'
-                }
-            });
+            let response;
 
-            if (response.status === 403 || response.status === 429) {
-
-                const reset = response.headers.get('x-ratelimit-reset');
-                let resetNote = '';
-
-                if (reset) {
-                    const resetDate = new Date(Number(reset) * 1000);
-                    if (!isNaN(resetDate.getTime())) {
-                        resetNote =
-                            ' Resets at ' + resetDate.toLocaleTimeString() + '.';
+            try {
+                response = await fetch(commitsUrl(), {
+                    method: 'GET',
+                    cache: 'no-store',
+                    headers: {
+                        'Accept': 'application/vnd.github.v3+json'
                     }
-                }
-
+                });
+            } catch (networkError) {
                 throw new Error(
-                    'GitHub API rate limit reached ' +
-                    '(60 requests per hour per IP).' + resetNote
+                    'Could not reach the GitHub API. Check your internet ' +
+                    'connection, or open this page from your GitHub Pages ' +
+                    'URL rather than a local file.'
                 );
             }
 
             if (response.status === 404) {
                 throw new Error(
-                    `repository "${username}/${repo}" not found - ` +
-                    'check the spelling, or make the repository public'
+                    '404 - repository "' + username + '/' + repo +
+                    '" was not found. Either the name is misspelled, or ' +
+                    'the repository is private.'
+                );
+            }
+
+            if (response.status === 403 || response.status === 429) {
+
+                let resetNote = '';
+                const reset = response.headers.get('x-ratelimit-reset');
+
+                if (reset) {
+                    const resetDate = new Date(Number(reset) * 1000);
+                    if (!isNaN(resetDate.getTime())) {
+                        resetNote = ' It resets at ' +
+                                    resetDate.toLocaleTimeString() + '.';
+                    }
+                }
+
+                throw new Error(
+                    'GitHub API rate limit reached (60 requests per hour ' +
+                    'per IP address).' + resetNote
+                );
+            }
+
+            if (response.status === 409) {
+                throw new Error(
+                    'The repository is empty - no commits have been pushed yet.'
                 );
             }
 
             if (!response.ok) {
                 throw new Error(
-                    `GitHub API responded ${response.status} ` +
-                    response.statusText
+                    'GitHub API responded ' + response.status + ' ' +
+                    response.statusText + '.'
                 );
             }
 
             const commits = await response.json();
 
             if (!Array.isArray(commits) || commits.length === 0) {
-                throw new Error('no commits found in the repository');
+                throw new Error(
+                    'The repository has no commits yet. Push your webpage ' +
+                    'to GitHub first.'
+                );
             }
 
             const commit = commits[0];
             const date = new Date(commit.commit.committer.date);
 
             if (isNaN(date.getTime())) {
-                throw new Error('the commit date could not be read');
+                throw new Error('The commit date could not be read.');
             }
 
             return { commit: commit, date: date };
         }
 
 
-        // Called on page load, and again by the verify button.
+        // Runs on page load, and again whenever the button is pressed.
         async function getLastUpdatedTime() {
 
-            setTimestampText('Loading last update time...');
+            setTimestampText('Loading last update time...', false);
             setCommitEvidence(null);
+            setEndpointLink();
+            clearHint();
 
             try {
 
                 const result = await fetchLatestCommit();
 
                 setTimestampText(
-                    `Last Modified Time: ${result.date.toLocaleString()}`
+                    'Last Modified Time: ' + result.date.toLocaleString(),
+                    false
                 );
 
                 setCommitEvidence(result.commit);
@@ -1256,7 +1501,21 @@ But what is the most accurate technology to track sleep and how does the technol
                 );
 
                 setTimestampText(
-                    `Last Modified Time: unavailable - ${error.message}`
+                    'Last Modified Time: unavailable - ' + error.message,
+                    true
+                );
+
+                showHint(
+                    '<b>How to fix this:</b> check the username and ' +
+                    'repository below match your GitHub page exactly, then ' +
+                    'press <i>Apply &amp; verify</i>. The repository must ' +
+                    'be public - open ' +
+                    '<a href="' + repoSettingsUrl() +
+                    '" target="_blank" rel="noopener">repository settings</a>' +
+                    ' and under <i>General → Danger Zone → Change ' +
+                    'repository visibility</i> set it to Public. You can ' +
+                    'also open the query link above to see GitHub\'s ' +
+                    'raw response.'
                 );
 
                 return null;
@@ -1275,7 +1534,7 @@ But what is the most accurate technology to track sleep and how does the technol
                 button.innerText = 'Verifying...';
             }
 
-            setTimestampText('Verifying...');
+            setTimestampText('Verifying...', false);
 
             const result = await getLastUpdatedTime();
 
@@ -1289,9 +1548,9 @@ But what is the most accurate technology to track sleep and how does the technol
                 alert(
                     'Last modified time has been checked against the ' +
                     'GitHub API.\n\n' +
-                    `Timestamp: ${result.date.toLocaleString()}\n` +
-                    `Commit: ${String(result.commit.sha).substring(0, 7)}\n` +
-                    `Repository: ${username}/${repo}\n` +
+                    'Timestamp: ' + result.date.toLocaleString() + '\n' +
+                    'Commit: ' + String(result.commit.sha).substring(0, 7) + '\n' +
+                    'Repository: ' + username + '/' + repo + '\n' +
                     'Source: live GitHub API request (not manually entered).'
                 );
 
@@ -1299,14 +1558,59 @@ But what is the most accurate technology to track sleep and how does the technol
 
                 alert(
                     'Could not verify against the GitHub API.\n\n' +
-                    'Check that the username and repository are correct ' +
-                    'and that the repository is public, then try again.'
+                    'Repository queried: ' + username + '/' + repo + '\n\n' +
+                    'Check the spelling, make sure the repository is ' +
+                    'public, and that it has at least one commit.'
                 );
             }
         }
 
 
-        // --- 2. WORD COUNT CALCULATOR SCRIPT (LO 3.4) ---
+        function applyRepoFromFields() {
+
+            const userField = document.getElementById('ghUsername');
+            const repoField = document.getElementById('ghRepo');
+
+            const nextUser = userField ? userField.value.trim() : '';
+            const nextRepo = repoField ? repoField.value.trim() : '';
+
+            if (!nextUser || !nextRepo) {
+                alert('Enter both your GitHub username and repository name.');
+                return;
+            }
+
+            username = nextUser;
+            repo     = nextRepo;
+
+            saveRepoSetting();
+            verifyLastUpdatedTime();
+        }
+
+
+        function resetRepoToDefault() {
+
+            username = DEFAULT_USERNAME;
+            repo     = DEFAULT_REPO;
+
+            try {
+                localStorage.removeItem(REPO_STORAGE_KEY);
+            } catch (error) {
+                // Ignore.
+            }
+
+            const userField = document.getElementById('ghUsername');
+            const repoField = document.getElementById('ghRepo');
+
+            if (userField) userField.value = username;
+            if (repoField) repoField.value = repo;
+
+            verifyLastUpdatedTime();
+        }
+
+
+        // ============================================================
+        // 2. WORD COUNT CALCULATOR  (Lab H3, LO 3.4)
+        // ============================================================
         //
         // Live count of the main article text only.
         //
@@ -1382,13 +1686,38 @@ But what is the most accurate technology to track sleep and how does the technol
             });
 
             document.getElementById('totalWordCount').innerText =
-                `Total word count: ${totalWordCount}`;
+                'Total word count: ' + totalWordCount;
         }
 
 
         // --- INITIALISE FUNCTIONS WHEN PAGE LOADS ---
 
         window.onload = function() {
+
+            loadRepoSetting();
+
+            const applyButton = document.getElementById('applyRepoButton');
+            const resetButton = document.getElementById('resetRepoButton');
+
+            if (applyButton) {
+                applyButton.addEventListener('click', applyRepoFromFields);
+            }
+
+            if (resetButton) {
+                resetButton.addEventListener('click', resetRepoToDefault);
+            }
+
+            ['ghUsername', 'ghRepo'].forEach(function (id) {
+                const field = document.getElementById(id);
+                if (field) {
+                    field.addEventListener('keydown', function (event) {
+                        if (event.key === 'Enter') {
+                            event.preventDefault();
+                            applyRepoFromFields();
+                        }
+                    });
+                }
+            });
 
             getLastUpdatedTime();
 
