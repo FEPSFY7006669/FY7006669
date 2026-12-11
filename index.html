@@ -166,9 +166,19 @@
             margin: 30px 0;
         }
 
-        #totalWordCount,
+        #totalWordCount {
+            text-align: center;
+        }
+
         #last-updated {
             text-align: center;
+            margin: 18px auto 8px;
+            color: #243b5a;
+            font-size: 0.95rem;
+        }
+
+        #last-updated a {
+            color: #285ea8;
         }
 
         button {
@@ -1012,7 +1022,7 @@ But what is the most accurate technology to track sleep and how does the technol
     <pre>
 <span id="ref-arnal2020">Arnal, P.J. et al. (2020) 'The Dreem Headband compared to polysomnography for electroencephalographic signal acquisition and sleep staging', <i>Sleep</i>, 43(11), zsaa097. doi: <a href="https://doi.org/10.1093/sleep/zsaa097" target="_blank" rel="noopener">10.1093/sleep/zsaa097</a>.</span>
 
-<span id="ref-berry2023">Berry, R.B. et al. (2023) <i>The AASM manual for the scoring of sleep and associated events: rules, terminology and technical specifications</i>. Version 3. Darien, IL: American Academy of Sleep Medicine. Available at: <a href="https://aasm.org/clinical-resources/scoring-manual/" target="_blank" rel="noopener">https://aasm.org/clinical-resources/scoring-manual/</a> (Accessed: 11 December 2026).</span>
+<span id="ref-berry2023">Berry, R.B. et al. (2023) <i>The AASM manual for the scoring of sleep and associated events: rules, terminology and technical specifications</i>. Version 3. Darien, IL: American Academy of Sleep Medicine. Available at: <a href="https://aasm.org/clinical-resources/scoring-manual/" target="_blank" rel="noopener">https://aasm.org/clinical-resources/scoring-manual/</a>.</span>
 
 <span id="ref-bhat2015">Bhat, S. et al. (2015) 'Is there a clinical role for smartphone sleep apps? Comparison of sleep cycle detection by a smartphone application to polysomnography', <i>Journal of Clinical Sleep Medicine</i>, 11(7), pp. 709–715. doi: <a href="https://doi.org/10.5664/jcsm.4840" target="_blank" rel="noopener">10.5664/jcsm.4840</a>.</span>
 
@@ -1067,94 +1077,26 @@ But what is the most accurate technology to track sleep and how does the technol
 
     <hr>
 
+    <!-- GITHUB LAST-MODIFIED TIMESTAMP FEATURE -->
+
+    <p id="last-updated" aria-live="polite">Loading last modified time from GitHub...</p>
+    <button id="verifyLastUpdatedButton" type="button">
+        Verify Last Modified Time
+    </button>
+
+    <hr>
+
     <!-- WORD COUNT FEATURE -->
 
     <p id="totalWordCount"></p>
 
     <hr>
 
-    <!-- LAST MODIFIED TIME DISPLAY -->
-
-    <div id="last-updated">
-        Loading last update time...
-    </div>
-
-    <button onclick="verifyLastUpdatedTime()">
-        Verify Last Modified Time
-    </button>
-
     <!-- JAVASCRIPT IMPLEMENTATION -->
 
     <script>
 
-        // --- 1. GITHUB LAST MODIFIED TIME STAMP SCRIPT ---
-
-        async function getLastUpdatedTime() {
-
-            const username = 'nr0025';
-            const repo = 'FY0025';
-
-            const url =
-                `https://api.github.com/repos/${username}/${repo}/commits`;
-
-            try {
-
-                const response = await fetch(url, {
-                    method: 'GET',
-                    headers: {
-                        'Accept': 'application/vnd.github.v3+json'
-                    }
-                });
-
-                if (!response.ok) {
-                    throw new Error(
-                        `Error fetching data: ${response.status}`
-                    );
-                }
-
-                const commits = await response.json();
-
-                if (commits && commits.length > 0) {
-
-                    const lastCommitDate = new Date(
-                        commits[0].commit.committer.date
-                    );
-
-                    document.getElementById('last-updated').innerText =
-                        `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
-
-                } else {
-
-                    document.getElementById('last-updated').innerText =
-                        'No commits found in the repository.';
-                }
-
-            } catch (error) {
-
-                console.error(
-                    'Error fetching the last updated time:', error
-                );
-
-                document.getElementById('last-updated').innerText =
-                    'Error fetching update time. Please check the repository details.';
-            }
-        }
-
-
-        async function verifyLastUpdatedTime() {
-
-            document.getElementById('last-updated').innerText =
-                'Verifying...';
-
-            await getLastUpdatedTime();
-
-            alert(
-                'Last modified time has been checked against GitHub API.'
-            );
-        }
-
-
-        // --- 2. WORD COUNT CALCULATOR SCRIPT ---
+        // --- WORD COUNT CALCULATOR SCRIPT ---
         //
         // Live count of the main article text only.
         //
@@ -1234,13 +1176,83 @@ But what is the most accurate technology to track sleep and how does the technol
         }
 
 
+        // --- GITHUB LAST-MODIFIED TIMESTAMP ---
+        // Retrieves the date of the latest commit in this public repository.
+        // The timestamp is supplied by GitHub, not generated by this browser.
+
+        const GITHUB_USERNAME = 'FEPSFY7006669';
+        const GITHUB_REPOSITORY = 'FY7006669';
+        const GITHUB_COMMITS_API =
+            `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPOSITORY}/commits?per_page=1`;
+
+        async function getLastUpdatedTime() {
+
+            const timestampElement = document.getElementById('last-updated');
+            timestampElement.textContent = 'Loading last modified time from GitHub...';
+
+            try {
+                const response = await fetch(GITHUB_COMMITS_API, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/vnd.github+json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`GitHub API request failed (${response.status}).`);
+                }
+
+                const commits = await response.json();
+
+                if (!Array.isArray(commits) || commits.length === 0 ||
+                    !commits[0].commit || !commits[0].commit.committer ||
+                    !commits[0].commit.committer.date) {
+                    throw new Error('No commit timestamp was returned for this repository.');
+                }
+
+                const latestCommitDate = new Date(commits[0].commit.committer.date);
+
+                if (Number.isNaN(latestCommitDate.getTime())) {
+                    throw new Error('GitHub returned an invalid timestamp.');
+                }
+
+                const formattedDate = latestCommitDate.toLocaleString('en-GB', {
+                    dateStyle: 'long',
+                    timeStyle: 'medium',
+                    timeZone: 'Europe/London'
+                });
+
+                timestampElement.textContent = `Last Modified Time (UK time): ${formattedDate}`;
+
+                // Link to the exact commit used for the displayed timestamp.
+                if (commits[0].html_url) {
+                    const commitLink = document.createElement('a');
+                    commitLink.href = commits[0].html_url;
+                    commitLink.target = '_blank';
+                    commitLink.rel = 'noopener noreferrer';
+                    commitLink.textContent = ' View GitHub commit';
+                    timestampElement.appendChild(commitLink);
+                }
+
+            } catch (error) {
+                console.error('Unable to retrieve the GitHub last modified time:', error);
+                timestampElement.textContent =
+                    'Unable to retrieve the last modified time. Please check the repository is public and try again.';
+            }
+        }
+
+        // Re-fetches the timestamp when the verification button is clicked.
+        document.getElementById('verifyLastUpdatedButton').addEventListener(
+            'click', getLastUpdatedTime
+        );
+
+
         // --- INITIALISE FUNCTIONS WHEN PAGE LOADS ---
 
         window.onload = function() {
 
-            getLastUpdatedTime();
-
             displayTotalWordCount();
+            getLastUpdatedTime();
 
         };
 
